@@ -167,6 +167,13 @@ th, td { padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--line); te
 .chart .on { fill: #fff; }
 .notes { margin-top: 2.5rem; max-width: 42rem; display: grid; gap: .9rem; color: var(--soft); }
 @media (min-width: 620px) { .months { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2.5rem; } }
+
+/* Yazı içi çizimler */
+:root { --bar: #2a6f8e; }
+figure { margin: 0; }
+.prose > figure.chart { margin-block: 1.75rem; max-width: 30rem; }
+figure .strong { font-weight: 600; line-height: 1.4; margin-bottom: .75rem; }
+figcaption { color: var(--soft); font-size: .9375rem; line-height: 1.45; margin-top: .6rem; }
 </style>
 </head>
 <body>

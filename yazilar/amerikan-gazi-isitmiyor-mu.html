@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Amerikan gazı ısıtmıyor mu? | Oğuzhan Salihoğlu</title>
+<meta name="description" content="“Kombi ısıtmıyor, çünkü ABD&#x27;den gelen gazın kalorisi düşük” iddiasına verilerle cevap.">
+<link rel="canonical" href="https://oguzhansalihoglu.com/yazilar/amerikan-gazi-isitmiyor-mu.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+/* Renkler: açık tema, ardından koyu tema */
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --ink: #16202a; --soft: #55626d; --line: #dfe4e8;
+  --accent: #0f5570; --band: #103f53; --band-ink: #ffffff; --band-soft: #c3dae4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #11171b; --ink: #e8ecee; --soft: #a3b0b8; --line: #2a343b;
+    --accent: #8ccbe3; --band: #0d2e3d; --band-ink: #f4f8fa; --band-soft: #a9c7d4;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11171b; --ink: #e8ecee; --soft: #a3b0b8; --line: #2a343b;
+  --accent: #8ccbe3; --band: #0d2e3d; --band-ink: #f4f8fa; --band-soft: #a9c7d4;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.55 var(--sans); }
+p, ul, dl, dd, h1, h2, h3 { margin: 0; padding: 0; }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.wrap { max-width: 62rem; margin-inline: auto; padding-inline: 1.25rem; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem; z-index: 9; }
+.draft { background: var(--bg); color: var(--soft); font-size: .875rem; text-align: center; padding: .35rem 1rem; }
+
+/* Menü: telefonda tek satır, yana kayar; dil bağlantısı hep görünür */
+.menu { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
+.menu .wrap { display: flex; align-items: center; gap: 1rem; }
+.sections { flex: 1; display: flex; gap: 1.35rem; overflow-x: auto; scrollbar-width: none; }
+.sections::-webkit-scrollbar { display: none; }
+.menu a { flex: none; padding-block: .8rem; line-height: 1.4; color: var(--ink); text-decoration: none; }
+.menu a:hover { color: var(--accent); }
+.menu a:focus-visible { outline-offset: -3px; }
+.menu .lang { color: var(--accent); font-weight: 600; padding-left: 1rem; border-left: 1px solid var(--line); padding-block: 0; }
+
+/* Üst bant */
+.intro { background: var(--band); color: var(--band-ink); }
+.intro .wrap { padding-block: 2.75rem 2.5rem; }
+h1 { font: 600 clamp(2.125rem, 8.5vw, 3.5rem)/1.08 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
+.role { margin-top: 1rem; font-size: 1.125rem; line-height: 1.45; color: var(--band-soft); }
+.bio { margin-top: 1.5rem; max-width: 38em; font-size: 1.125rem; line-height: 1.6; }
+.links { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-weight: 600; }
+.links a { color: var(--band-ink); text-decoration-color: var(--band-soft); }
+.photo { display: block; width: 9rem; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 1.5rem; }
+
+/* Bölümler */
+main > section:not(.intro) { padding-block: 2.5rem; }
+main > section:not(.intro) + section { border-top: 1px solid var(--line); }
+h2 { font: 600 1.625rem/1.2 var(--serif); margin-bottom: 1.25rem; }
+h3 { font: 600 1.0625rem/1.4 var(--sans); color: var(--accent); margin: 2rem 0 .9rem; }
+h3:first-child { margin-top: 0; }
+.plain { color: var(--soft); }
+.lead { margin-bottom: 1.5rem; }
+
+.entries { list-style: none; display: grid; gap: 1.15rem; }
+.entries li { display: grid; grid-template-columns: 4.75rem 1fr; gap: .75rem; }
+.when { color: var(--soft); font-size: .9375rem; line-height: 1.6rem; font-variant-numeric: tabular-nums; }
+.title { font-weight: 600; line-height: 1.6rem; }
+.title a { color: var(--ink); text-decoration-color: var(--line); }
+.title a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.meta { color: var(--soft); font-size: 1rem; line-height: 1.5; margin-top: .1rem; overflow-wrap: anywhere; }
+
+details { margin-top: 1.75rem; }
+summary { cursor: pointer; color: var(--accent); font-weight: 600; padding-block: .6rem; }
+details .entries { margin-top: .6rem; }
+
+.topics { display: grid; gap: 1.35rem; }
+dt { font-weight: 600; }
+.topics dd { color: var(--soft); max-width: 40em; }
+.contact { display: grid; gap: 1rem; }
+.contact dd { color: var(--soft); }
+
+footer { border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; padding-block: 1.5rem 2.5rem; }
+
+@media (min-width: 760px) {
+  .wrap { padding-inline: 2rem; }
+  .intro .wrap { padding-block: 4.5rem 4rem; }
+  .intro .wrap:has(.photo) { display: grid; grid-template-columns: 1fr 15rem; gap: 3.5rem; }
+  .intro .photo { width: 100%; order: 1; margin: 0; }
+  .bio { font-size: 1.1875rem; }
+  main > section:not(.intro) { padding-block: 3.25rem; }
+  main > section:not(.intro) > .wrap { display: grid; grid-template-columns: 13rem 1fr; gap: 2.5rem; }
+  .entries li { grid-template-columns: 5.5rem 1fr; gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .draft, .menu, .skip { display: none; } }
+
+/* Yazı sayfası */
+.page { padding-block: 2.5rem 3.5rem; }
+main > section.page:not(.intro) > .wrap { display: block; }
+.page h1 { font-size: clamp(1.875rem, 7vw, 2.75rem); line-height: 1.15; }
+.date { color: var(--soft); margin-top: .75rem; }
+.prose { max-width: 40rem; margin-top: 2rem; font-size: 1.125rem; line-height: 1.7; }
+.prose > * + * { margin-top: 1.15rem; }
+.prose h2 { margin: 2.25rem 0 .75rem; font-size: 1.5rem; }
+.prose h3 { font-size: 1.125rem; margin: 1.75rem 0 .5rem; }
+.prose ul, .prose ol { padding-left: 1.4rem; }
+.prose img { max-width: 100%; height: auto; }
+.prose blockquote { margin-inline: 0; padding-left: 1.25rem; border-left: 1px solid var(--soft); color: var(--soft); }
+.prose pre { overflow-x: auto; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 1rem; font-variant-numeric: tabular-nums; }
+th, td { padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--line); text-align: left; }
+.num th, .num td { text-align: right; } .num th:first-child, .num td:first-child { text-align: left; }
+.num td, .num th { white-space: nowrap; }
+.more { margin-top: 1.5rem; font-weight: 600; }
+.menu a[aria-current] { color: var(--accent); font-weight: 600; }
+
+/* Hesaplama sayfası */
+.calc { display: grid; gap: 2rem; margin-top: 2rem; }
+.fields { display: grid; gap: 1.15rem; align-content: start; }
+.fields label { display: grid; gap: .35rem; font-weight: 600; }
+.fields input, .fields select { font: 400 1.125rem var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: .65rem .8rem; width: 100%; min-height: 2.9rem; }
+.fields input:focus-visible, .fields select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.fields input[aria-invalid="true"] { border-color: #c43d3d; outline-color: #c43d3d; }
+.result { background: var(--band); color: var(--band-ink); padding: 1.5rem; align-self: start; }
+.result dt { color: var(--band-soft); font-weight: 400; }
+.result dd { font-weight: 600; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.result dl { display: grid; gap: 1rem; }
+.result .main dd { font: 600 clamp(1.75rem, 8vw, 2.5rem)/1.2 var(--serif); }
+@media (min-width: 760px) { .calc { grid-template-columns: 1fr 1fr; gap: 3rem; } .result { padding: 2rem; } }
+.hint { font-weight: 400; font-size: .9375rem; line-height: 1.45; color: var(--soft); }
+.fields details { margin-top: 0; }
+.fields details > label { margin-top: .9rem; }
+#sonuc h2 { margin: 2.75rem 0 .5rem; }
+
+/* Doğal gaz hesabı: aşan ay turuncu, aşmayan yeşil */
+:root { --over: #c94f28; --under: #1f8060; }
+.error { font-weight: 600; margin-top: 1.5rem; }
+.months { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+.month { border-top: 4px solid var(--under); padding-top: .9rem; }
+.month.over { border-color: var(--over); }
+.month h3 { color: var(--ink); font: 600 1.375rem/1.2 var(--serif); margin: 0; }
+.month dl { margin-top: .75rem; }
+.month dl div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .45rem; border-bottom: 1px solid var(--line); }
+.month dt { font-weight: 400; color: var(--soft); }
+.month dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.month .verdict { margin-top: .75rem; font-weight: 600; }
+.month .verdict::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .5em; background: var(--under); }
+.month.over .verdict::before { background: var(--over); }
+.chart { margin-top: 1.25rem; }
+.chart svg { display: block; width: 100%; touch-action: pan-y; }
+.chart text { font: 400 14px var(--sans); fill: var(--soft); }
+.chart .strong { font-weight: 600; fill: var(--ink); }
+.chart .on { fill: #fff; }
+.notes { margin-top: 2.5rem; max-width: 42rem; display: grid; gap: .9rem; color: var(--soft); }
+@media (min-width: 620px) { .months { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2.5rem; } }
+
+/* Yazı içi çizimler */
+:root { --bar: #2a6f8e; }
+figure { margin: 0; }
+.prose > figure.chart { margin-block: 1.75rem; max-width: 30rem; }
+figure .strong { font-weight: 600; line-height: 1.4; margin-bottom: .75rem; }
+figcaption { color: var(--soft); font-size: .9375rem; line-height: 1.45; margin-top: .6rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<nav class="menu" aria-label="Ana menü"><div class="wrap"><div class="sections"><a href="../index.html">Ana sayfa</a><a href="../yazilar.html" aria-current=page>Yazılar</a><a href="../hesaplar.html">Hesaplar</a></div></div></nav>
+<main id="icerik">
+<section class="page"><div class="wrap"><h1>Amerikan gazı ısıtmıyor mu?</h1><p class="date">20 Aralık 2026</p><div class="prose"><p><em>Sosyal medyada çok paylaşılan “Doğalgaz Sorunu” başlıklı yazıya cevap olarak hazırladığım tweet dizisi. Hava verileri 10 Aralık 2026 itibarıyladır.</em></p>
+<p>“Zürih ekolü” değilim (yok zaten öyle bir şey mühendislikte); lakin ülkemizin güzide üniversitelerinin tedrisatından geçmiş ve enerji sektörüne yıllar vermiş biri olarak, “Doğal gaz Sorunu” konusunda ben de birkaç söz edeyim.</p>
+<p>Bu yazıdaki yanlışları verilerle çürütelim.</p>
+<h2>Hava gerçekten daha soğuk</h2>
+<p>Önce en basit açıklama: soğuk hava.</p>
+<p>İstanbul'da 1-10 Aralık ortalama sıcaklığı bu yıl 5,4°C. Önceki 5 yılın ortalaması 11,7°C.</p>
+<figure class="chart"><p class="strong">İstanbul, 1–10 Aralık ortalama sıcaklığı (°C)</p><svg viewBox="0 0 360 210" role="img" aria-label="İstanbul 1–10 Aralık ortalama sıcaklığı: 2021 12,2°, 2022 11,6°, 2023 11,8°, 2024 11,5°, 2025 11,4°, 2026 5,4°"><rect x="8.0" y="24.0" width="44.0" height="156.0" fill="var(--bar)"/><text class="strong" x="30.0" y="17.0" text-anchor="middle">12,2°</text><text x="30.0" y="200" text-anchor="middle">2021</text><rect x="68.0" y="31.7" width="44.0" height="148.3" fill="var(--bar)"/><text class="strong" x="90.0" y="24.7" text-anchor="middle">11,6°</text><text x="90.0" y="200" text-anchor="middle">2022</text><rect x="128.0" y="29.1" width="44.0" height="150.9" fill="var(--bar)"/><text class="strong" x="150.0" y="22.1" text-anchor="middle">11,8°</text><text x="150.0" y="200" text-anchor="middle">2023</text><rect x="188.0" y="33.0" width="44.0" height="147.0" fill="var(--bar)"/><text class="strong" x="210.0" y="26.0" text-anchor="middle">11,5°</text><text x="210.0" y="200" text-anchor="middle">2024</text><rect x="248.0" y="34.2" width="44.0" height="145.8" fill="var(--bar)"/><text class="strong" x="270.0" y="27.2" text-anchor="middle">11,4°</text><text x="270.0" y="200" text-anchor="middle">2025</text><rect x="308.0" y="111.0" width="44.0" height="69.0" fill="var(--over)"/><text class="strong" x="330.0" y="104.0" text-anchor="middle">5,4°</text><text x="330.0" y="200" text-anchor="middle">2026</text><line x1="0" x2="360" y1="180" y2="180" stroke="var(--soft)"/></svg><figcaption>Open-Meteo / ERA5, Kartal civarı. Son günler ön veridir.</figcaption></figure><p>1 Kasım'dan bu yana ısınma ihtiyacı (HDD denir) geçen yılın 2,3 katı. Hava bu kadar soğukken aynı kombi aynı evi eskisi kadar ısıtamaz.</p>
+<h2>ABD LNG'si yeni değil</h2>
+<p>ABD LNG'si bu kış başlamadı.</p>
+<p>EPDK verilerine göre geçen kış (Kasım 2025-Mart 2026) ithal gazın %27'si ABD'den LNG olarak geldi, Ocak'ta bu oran %36'yı buldu.</p>
+<figure class="chart"><p class="strong">ABD'den gelen LNG'nin toplam gaz ithalatındaki payı</p><svg viewBox="0 0 360 210" role="img" aria-label="ABD LNG payı: Kas 25 %24,4, Ara 25 %30,3, Oca 26 %35,7, Şub 26 %27,2, Mar 26 %15,6"><rect x="14.0" y="73.4" width="44.0" height="106.6" fill="var(--bar)"/><text class="strong" x="36.0" y="66.4" text-anchor="middle">%24,4</text><text x="36.0" y="200" text-anchor="middle">Kas 25</text><rect x="86.0" y="47.6" width="44.0" height="132.4" fill="var(--bar)"/><text class="strong" x="108.0" y="40.6" text-anchor="middle">%30,3</text><text x="108.0" y="200" text-anchor="middle">Ara 25</text><rect x="158.0" y="24.0" width="44.0" height="156.0" fill="var(--bar)"/><text class="strong" x="180.0" y="17.0" text-anchor="middle">%35,7</text><text x="180.0" y="200" text-anchor="middle">Oca 26</text><rect x="230.0" y="61.1" width="44.0" height="118.9" fill="var(--bar)"/><text class="strong" x="252.0" y="54.1" text-anchor="middle">%27,2</text><text x="252.0" y="200" text-anchor="middle">Şub 26</text><rect x="302.0" y="111.8" width="44.0" height="68.2" fill="var(--bar)"/><text class="strong" x="324.0" y="104.8" text-anchor="middle">%15,6</text><text x="324.0" y="200" text-anchor="middle">Mar 26</text><line x1="0" x2="360" y1="180" y2="180" stroke="var(--soft)"/></svg><figcaption>EPDK Doğal Gaz Piyasası Aylık Sektör Raporları, basında yer alan özetler üzerinden.</figcaption></figure><p>LNG'ler gazı “zayıflatsaydı” bunu en çok geçen kış hissetmemiz gerekirdi.</p>
+<h2>Karışım da yeni değil</h2>
+<p>“Farklı kaynaklar çorba oluyor” iddiası da yeni bir şey değil.</p>
+<p>Türkiye 1994'ten beri LNG alıyor; LNG ile boru gazı 30 yıldır aynı şebekede karışıyor.</p>
+<figure class="chart"><p class="strong">Türkiye'nin gaz ithalatında LNG'nin payı (%)</p><svg viewBox="0 0 360 210" role="img" aria-label="İthalatta LNG payı, yüzde: 2018 22,4, 2019 28,1, 2020 31,5, 2021 24,0, 2022 27,4, 2023 28,3, 2024 24,0, 2025 29,3"><rect x="4.0" y="69.1" width="37.0" height="110.9" fill="var(--bar)"/><text class="strong" x="22.5" y="62.1" text-anchor="middle">22,4</text><text x="22.5" y="200" text-anchor="middle">2018</text><rect x="49.0" y="40.8" width="37.0" height="139.2" fill="var(--bar)"/><text class="strong" x="67.5" y="33.8" text-anchor="middle">28,1</text><text x="67.5" y="200" text-anchor="middle">2019</text><rect x="94.0" y="24.0" width="37.0" height="156.0" fill="var(--bar)"/><text class="strong" x="112.5" y="17.0" text-anchor="middle">31,5</text><text x="112.5" y="200" text-anchor="middle">2020</text><rect x="139.0" y="61.1" width="37.0" height="118.9" fill="var(--bar)"/><text class="strong" x="157.5" y="54.1" text-anchor="middle">24,0</text><text x="157.5" y="200" text-anchor="middle">2021</text><rect x="184.0" y="44.3" width="37.0" height="135.7" fill="var(--bar)"/><text class="strong" x="202.5" y="37.3" text-anchor="middle">27,4</text><text x="202.5" y="200" text-anchor="middle">2022</text><rect x="229.0" y="39.8" width="37.0" height="140.2" fill="var(--bar)"/><text class="strong" x="247.5" y="32.8" text-anchor="middle">28,3</text><text x="247.5" y="200" text-anchor="middle">2023</text><rect x="274.0" y="61.1" width="37.0" height="118.9" fill="var(--bar)"/><text class="strong" x="292.5" y="54.1" text-anchor="middle">24,0</text><text x="292.5" y="200" text-anchor="middle">2024</text><rect x="319.0" y="34.9" width="37.0" height="145.1" fill="var(--bar)"/><text class="strong" x="337.5" y="27.9" text-anchor="middle">29,3</text><text x="337.5" y="200" text-anchor="middle">2025</text><line x1="0" x2="360" y1="180" y2="180" stroke="var(--soft)"/></svg><figcaption>EPDK. 2018–2022, aylık ülke bazlı ithalat verisinden hesaplandı.</figcaption></figure><p>AB'nin LNG ithalatının yarıdan fazlası ABD'den ve aynı tip kombiler orada da sorunsuz çalışıyor. Karışım yeni değil.</p>
+<h2>Fatura enerji üzerinden kesilir</h2>
+<p>Diyelim kalori düştü. Fatura yine şişmez.</p>
+<p>Gaz, m³ değil enerji (kWh) üzerinden faturalanıyor: m³ × düzeltme × ısıl değer.</p>
+<div class="table"><table>
+<thead><tr>
+<th>Örnek fatura</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sayaçtan ölçülen hacim (m³)</td>
+<td>83</td>
+</tr>
+<tr>
+<td>Düzeltme katsayısı</td>
+<td>1,013060</td>
+</tr>
+<tr>
+<td>Ortalama ısıl değer (kWh/m³)</td>
+<td>10,995804</td>
+</tr>
+<tr>
+<td><strong>Faturalanan enerji (kWh)</strong></td>
+<td><strong>924,57</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Kalori düşerse daha çok m³ yakarsınız ama ödediğiniz enerji aynı kalır.</p>
+<p>Kalite farkı kiloyla satılan kömürde, litreyle satılan LPG'de cebe dokunur.</p>
+<h2>Kombiler bir aralığa göre test edilir</h2>
+<p>Kombiler tek bir gaza göre değil, bir aralığa göre test edilir.</p>
+<p>AB standardı EN 437'ye göre bu cihazlar, referans gazın yaklaşık %10 altı ile %8 üstü arasındaki gazlarla güvenle çalışmalı.</p>
+<figure class="chart"><p class="strong">Kombilerin güvenle çalışması gereken gaz aralığı (Wobbe indeksi, MJ/m³)</p><svg viewBox="0 0 360 150" role="img" aria-label="Güvenle çalışma aralığı 45,7–54,7 MJ/m³, referans gaz 50,7"><rect x="0" y="50" width="360" height="40" fill="var(--line)"/><rect x="83.3" y="50" width="202.5" height="40" fill="var(--under)"/><line x1="195.8" x2="195.8" y1="42" y2="98" stroke="var(--ink)" stroke-width="3"/><text class="strong" x="195.8" y="18" text-anchor="middle">Referans gaz (saf metan)</text><text class="strong" x="195.8" y="36" text-anchor="middle">50,7</text><text class="on" x="139.5" y="75" text-anchor="middle">güvenli</text><text class="strong" x="83.3" y="112" text-anchor="middle">45,7</text><text x="83.3" y="130" text-anchor="middle">%10 altı</text><text class="strong" x="285.8" y="112" text-anchor="middle">54,7</text><text x="285.8" y="130" text-anchor="middle">%8 üstü</text></svg><figcaption>EN 437, H grubu doğal gaz.</figcaption></figure><p>Aralığın çok dışına çıkılırsa “az ısıtma” değil, ateşleme sorunu yaşanır.</p>
+<h2>Basınç düşüşü evlere yansımaz</h2>
+<p>Evlere gelen gazın basıncı da regülatörlerle sabit tutulur, ısınmayı etkilemez.</p>
+<p>Gerçek bir arz krizinde önce konutlar korunur: Ocak 2022'de İran gazı kesildiğinde sanayi tesisleri ve gaz santrallerinin gazı %40'a varan oranda kısıldı, konutlar bu kısıntıdan etkilenmedi.</p>
+<h2>Isıl değer sürekli ölçülüyor</h2>
+<p>Gazın ısıl değeri sistem giriş-çıkış noktalarında sürekli ölçülüyor, faturaya da ölçülen ortalama yansıyor.</p>
+<p>Kötü niyet olsa bile bunun gizlenmesi için BOTAŞ'ın, bütün dağıtım şirketlerinin ve binlerce çalışanın her gün aynı yalanda buluşması gerekir. Bu gerçekçi değil.</p>
+<h2>Sonuç</h2>
+<p>Yazının haklı olduğu yer şu: yalıtımsız binalar ve bakımsız tesisat gerçekten ısı kaybettirir.</p>
+<p>Özetle ne mucize var ne komplo. Bu kış hava çok daha soğuk, gaz aynı gaz.</p>
+<p>Kombi ısıtmıyorsa LNG'den önce peteklere ve evin yalıtımına bakmak daha faydalı.</p>
+<h2>Son not</h2>
+<p>“Zürih ekolü” diye bir mühendislik ekolü yok; Zürih ekolü Jung'un ekolü. Belki de insanlara “Amerikan gazı ısıtmıyor” dedirten, kolektif bilinçdışıdır.</p>
+<p>Son yaşananlardan sonra güven o kadar azaldı ki insanlar en teknik konuya bile hüsnüzanla bakamıyor.</p>
+</div></div></section>
+</main>
+<footer><div class="wrap">Oğuzhan Salihoğlu</div></footer>
+</body>
+</html>

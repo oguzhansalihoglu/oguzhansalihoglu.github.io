@@ -167,13 +167,20 @@ th, td { padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--line); te
 .chart .on { fill: #fff; }
 .notes { margin-top: 2.5rem; max-width: 42rem; display: grid; gap: .9rem; color: var(--soft); }
 @media (min-width: 620px) { .months { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2.5rem; } }
+
+/* Yazı içi çizimler */
+:root { --bar: #2a6f8e; }
+figure { margin: 0; }
+.prose > figure.chart { margin-block: 1.75rem; max-width: 30rem; }
+figure .strong { font-weight: 600; line-height: 1.4; margin-bottom: .75rem; }
+figcaption { color: var(--soft); font-size: .9375rem; line-height: 1.45; margin-top: .6rem; }
 </style>
 </head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 <nav class="menu" aria-label="Ana menü"><div class="wrap"><div class="sections"><a href="index.html">Ana sayfa</a><a href="yazilar.html" aria-current=page>Yazılar</a><a href="hesaplar.html">Hesaplar</a></div></div></nav>
 <main id="icerik">
-<section class="page"><div class="wrap"><h1>Yazılar</h1><div class="body" style="margin-top:2rem"><p class="plain">Henüz yazı yok.</p></div></div></section>
+<section class="page"><div class="wrap"><h1>Yazılar</h1><div class="body" style="margin-top:2rem"><h3>2026</h3><ul class="entries"><li><span class="when">20 Aralık</span><div><p class="title"><a href="yazilar/amerikan-gazi-isitmiyor-mu.html">Amerikan gazı ısıtmıyor mu?</a></p><p class="meta">“Kombi ısıtmıyor, çünkü ABD&#x27;den gelen gazın kalorisi düşük” iddiasına verilerle cevap.</p></div></li></ul></div></div></section>
 </main>
 <footer><div class="wrap">Oğuzhan Salihoğlu</div></footer>
 </body>
