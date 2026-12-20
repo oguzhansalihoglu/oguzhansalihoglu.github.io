@@ -176,11 +176,25 @@ figure .strong { font-weight: 600; line-height: 1.4; margin-bottom: .75rem; }
 figcaption { color: var(--soft); font-size: .9375rem; line-height: 1.45; margin-top: .6rem; }
 
 [hidden] { display: none !important; }
+
+/* Veriler: son beş yılın aralığı (bant), geçen yıl ve bu yıl */
+:root { --aralik: #e1e6ea; --gecen: #0f5570; --buyil: #b87400; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --aralik: #2c373f; --gecen: #8ccbe3; --buyil: #f2c14e; } }
+:root[data-theme="dark"] { --aralik: #2c373f; --gecen: #8ccbe3; --buyil: #f2c14e; }
+.fields.yan { margin-top: 2rem; }
+@media (min-width: 620px) { .fields.yan { grid-template-columns: 2fr 2fr 1fr; gap: 1.25rem; } }
+.lead { margin-top: 2rem; font: 600 clamp(1.25rem, 4.5vw, 1.5rem)/1.35 var(--serif); max-width: 44rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: 1.5rem; color: var(--soft); font-size: .9375rem; }
+.legend span::before { content: ""; display: inline-block; width: 1.4em; height: .7em; margin-right: .45em; vertical-align: -.05em; }
+.legend .bant::before { background: var(--aralik); }
+.legend .gecen::before { height: 3px; vertical-align: .2em; background: var(--gecen); }
+.legend .buyil::before { height: 3px; vertical-align: .2em; background: var(--buyil); }
+.readout { min-height: 1.6em; margin-top: .5rem; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
-<nav class="menu" aria-label="Ana menü"><div class="wrap"><div class="sections"><a href="../index.html">Ana sayfa</a><a href="../yazilar.html" aria-current=page>Yazılar</a><a href="../hesaplar.html">Hesaplar</a></div></div></nav>
+<nav class="menu" aria-label="Ana menü"><div class="wrap"><div class="sections"><a href="../index.html">Ana sayfa</a><a href="../yazilar.html" aria-current=page>Yazılar</a><a href="../hesaplar.html">Hesaplar</a><a href="../veriler.html">Veriler</a></div></div></nav>
 <main id="icerik">
 <section class="page"><div class="wrap"><h1>Amerikan gazı ısıtmıyor mu?</h1><p class="date">20 Aralık 2026</p><div class="prose"><p><em>Sosyal medyada çok paylaşılan “Doğalgaz Sorunu” başlıklı yazıya cevap olarak hazırladığım tweet dizisi. Hava verileri 10 Aralık 2026 itibarıyladır.</em></p>
 <p>“Zürih ekolü” değilim (yok zaten öyle bir şey mühendislikte); lakin ülkemizin güzide üniversitelerinin tedrisatından geçmiş ve enerji sektörüne yıllar vermiş biri olarak, “Doğal gaz Sorunu” konusunda ben de birkaç söz edeyim.</p>
