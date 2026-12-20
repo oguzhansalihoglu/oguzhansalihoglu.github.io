@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Doğal gaz faturası ve kademe | Oğuzhan Salihoğlu</title>
+<meta name="description" content="Okuma tarihleri ve tüketimden, ay ay kademe limitinin aşılıp aşılmadığını ve ödenecek tutarı hesaplar. İstanbul (İGDAŞ) konut aboneleri için.">
+<link rel="canonical" href="https://oguzhansalihoglu.com/hesaplar/dogal-gaz-kademe.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+/* Renkler: açık tema, ardından koyu tema */
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --ink: #16202a; --soft: #55626d; --line: #dfe4e8;
+  --accent: #0f5570; --band: #103f53; --band-ink: #ffffff; --band-soft: #c3dae4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #11171b; --ink: #e8ecee; --soft: #a3b0b8; --line: #2a343b;
+    --accent: #8ccbe3; --band: #0d2e3d; --band-ink: #f4f8fa; --band-soft: #a9c7d4;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11171b; --ink: #e8ecee; --soft: #a3b0b8; --line: #2a343b;
+  --accent: #8ccbe3; --band: #0d2e3d; --band-ink: #f4f8fa; --band-soft: #a9c7d4;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.55 var(--sans); }
+p, ul, dl, dd, h1, h2, h3 { margin: 0; padding: 0; }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.wrap { max-width: 62rem; margin-inline: auto; padding-inline: 1.25rem; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem; z-index: 9; }
+.draft { background: var(--bg); color: var(--soft); font-size: .875rem; text-align: center; padding: .35rem 1rem; }
+
+/* Menü: telefonda tek satır, yana kayar; dil bağlantısı hep görünür */
+.menu { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
+.menu .wrap { display: flex; align-items: center; gap: 1rem; }
+.sections { flex: 1; display: flex; gap: 1.35rem; overflow-x: auto; scrollbar-width: none; }
+.sections::-webkit-scrollbar { display: none; }
+.menu a { flex: none; padding-block: .8rem; line-height: 1.4; color: var(--ink); text-decoration: none; }
+.menu a:hover { color: var(--accent); }
+.menu a:focus-visible { outline-offset: -3px; }
+.menu .lang { color: var(--accent); font-weight: 600; padding-left: 1rem; border-left: 1px solid var(--line); padding-block: 0; }
+
+/* Üst bant */
+.intro { background: var(--band); color: var(--band-ink); }
+.intro .wrap { padding-block: 2.75rem 2.5rem; }
+h1 { font: 600 clamp(2.125rem, 8.5vw, 3.5rem)/1.08 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
+.role { margin-top: 1rem; font-size: 1.125rem; line-height: 1.45; color: var(--band-soft); }
+.bio { margin-top: 1.5rem; max-width: 38em; font-size: 1.125rem; line-height: 1.6; }
+.links { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-weight: 600; }
+.links a { color: var(--band-ink); text-decoration-color: var(--band-soft); }
+.photo { display: block; width: 9rem; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 1.5rem; }
+
+/* Bölümler */
+main > section:not(.intro) { padding-block: 2.5rem; }
+main > section:not(.intro) + section { border-top: 1px solid var(--line); }
+h2 { font: 600 1.625rem/1.2 var(--serif); margin-bottom: 1.25rem; }
+h3 { font: 600 1.0625rem/1.4 var(--sans); color: var(--accent); margin: 2rem 0 .9rem; }
+h3:first-child { margin-top: 0; }
+.plain { color: var(--soft); }
+.lead { margin-bottom: 1.5rem; }
+
+.entries { list-style: none; display: grid; gap: 1.15rem; }
+.entries li { display: grid; grid-template-columns: 4.75rem 1fr; gap: .75rem; }
+.when { color: var(--soft); font-size: .9375rem; line-height: 1.6rem; font-variant-numeric: tabular-nums; }
+.title { font-weight: 600; line-height: 1.6rem; }
+.title a { color: var(--ink); text-decoration-color: var(--line); }
+.title a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.meta { color: var(--soft); font-size: 1rem; line-height: 1.5; margin-top: .1rem; overflow-wrap: anywhere; }
+
+details { margin-top: 1.75rem; }
+summary { cursor: pointer; color: var(--accent); font-weight: 600; padding-block: .6rem; }
+details .entries { margin-top: .6rem; }
+
+.topics { display: grid; gap: 1.35rem; }
+dt { font-weight: 600; }
+.topics dd { color: var(--soft); max-width: 40em; }
+.contact { display: grid; gap: 1rem; }
+.contact dd { color: var(--soft); }
+
+footer { border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; padding-block: 1.5rem 2.5rem; }
+
+@media (min-width: 760px) {
+  .wrap { padding-inline: 2rem; }
+  .intro .wrap { padding-block: 4.5rem 4rem; }
+  .intro .wrap:has(.photo) { display: grid; grid-template-columns: 1fr 15rem; gap: 3.5rem; }
+  .intro .photo { width: 100%; order: 1; margin: 0; }
+  .bio { font-size: 1.1875rem; }
+  main > section:not(.intro) { padding-block: 3.25rem; }
+  main > section:not(.intro) > .wrap { display: grid; grid-template-columns: 13rem 1fr; gap: 2.5rem; }
+  .entries li { grid-template-columns: 5.5rem 1fr; gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .draft, .menu, .skip { display: none; } }
+
+/* Yazı sayfası */
+.page { padding-block: 2.5rem 3.5rem; }
+main > section.page:not(.intro) > .wrap { display: block; }
+.page h1 { font-size: clamp(1.875rem, 7vw, 2.75rem); line-height: 1.15; }
+.date { color: var(--soft); margin-top: .75rem; }
+.prose { max-width: 40rem; margin-top: 2rem; font-size: 1.125rem; line-height: 1.7; }
+.prose > * + * { margin-top: 1.15rem; }
+.prose h2 { margin: 2.25rem 0 .75rem; font-size: 1.5rem; }
+.prose h3 { font-size: 1.125rem; margin: 1.75rem 0 .5rem; }
+.prose ul, .prose ol { padding-left: 1.4rem; }
+.prose img { max-width: 100%; height: auto; }
+.prose blockquote { margin-inline: 0; padding-left: 1.25rem; border-left: 1px solid var(--soft); color: var(--soft); }
+.prose pre { overflow-x: auto; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 1rem; font-variant-numeric: tabular-nums; }
+th, td { padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--line); text-align: left; }
+.num th, .num td { text-align: right; } .num th:first-child, .num td:first-child { text-align: left; }
+.num td, .num th { white-space: nowrap; }
+.more { margin-top: 1.5rem; font-weight: 600; }
+.menu a[aria-current] { color: var(--accent); font-weight: 600; }
+
+/* Hesaplama sayfası */
+.calc { display: grid; gap: 2rem; margin-top: 2rem; }
+.fields { display: grid; gap: 1.15rem; align-content: start; }
+.fields label { display: grid; gap: .35rem; font-weight: 600; }
+.fields input, .fields select { font: 400 1.125rem var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: .65rem .8rem; width: 100%; min-height: 2.9rem; }
+.fields input:focus-visible, .fields select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.fields input[aria-invalid="true"] { border-color: #c43d3d; outline-color: #c43d3d; }
+.result { background: var(--band); color: var(--band-ink); padding: 1.5rem; align-self: start; }
+.result dt { color: var(--band-soft); font-weight: 400; }
+.result dd { font-weight: 600; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.result dl { display: grid; gap: 1rem; }
+.result .main dd { font: 600 clamp(1.75rem, 8vw, 2.5rem)/1.2 var(--serif); }
+@media (min-width: 760px) { .calc { grid-template-columns: 1fr 1fr; gap: 3rem; } .result { padding: 2rem; } }
+.hint { font-weight: 400; font-size: .9375rem; line-height: 1.45; color: var(--soft); }
+.fields details { margin-top: 0; }
+.fields details > label { margin-top: .9rem; }
+#sonuc h2 { margin: 2.75rem 0 .5rem; }
+
+/* Doğal gaz hesabı: aşan ay turuncu, aşmayan yeşil */
+:root { --over: #c94f28; --under: #1f8060; }
+.error { font-weight: 600; margin-top: 1.5rem; }
+.months { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+.month { border-top: 4px solid var(--under); padding-top: .9rem; }
+.month.over { border-color: var(--over); }
+.month h3 { color: var(--ink); font: 600 1.375rem/1.2 var(--serif); margin: 0; }
+.month dl { margin-top: .75rem; }
+.month dl div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .45rem; border-bottom: 1px solid var(--line); }
+.month dt { font-weight: 400; color: var(--soft); }
+.month dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.month .verdict { margin-top: .75rem; font-weight: 600; }
+.month .verdict::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .5em; background: var(--under); }
+.month.over .verdict::before { background: var(--over); }
+.chart { margin-top: 1.25rem; }
+.chart svg { display: block; width: 100%; touch-action: pan-y; }
+.chart text { font: 400 14px var(--sans); fill: var(--soft); }
+.chart .strong { font-weight: 600; fill: var(--ink); }
+.chart .on { fill: #fff; }
+.notes { margin-top: 2.5rem; max-width: 42rem; display: grid; gap: .9rem; color: var(--soft); }
+@media (min-width: 620px) { .months { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2.5rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<nav class="menu" aria-label="Ana menü"><div class="wrap"><div class="sections"><a href="../index.html">Ana sayfa</a><a href="../yazilar.html">Yazılar</a><a href="../hesaplar.html" aria-current=page>Hesaplar</a></div></div></nav>
+<main id="icerik">
+<section class="page"><div class="wrap"><h1>Doğal gaz faturası ve kademe</h1><p class="date">Okuma tarihleri ve tüketimden, ay ay kademe limitinin aşılıp aşılmadığını ve ödenecek tutarı hesaplar. İstanbul (İGDAŞ) konut aboneleri için.</p><div class="calc">
+  <form class="fields" onsubmit="return false">
+    <label>İlk okuma tarihi <input id="ilk" type="date" value="2026-10-09" min="2026-04-04"></label>
+    <label>Son okuma tarihi <input id="son" type="date" value="2026-11-10" min="2026-04-05"></label>
+    <label>Toplam tüketim (m³) <input id="tuketim" inputmode="decimal" autocomplete="off" value="83"><span class="hint">Faturada “Sayaçtan Ölçülen Hacim”</span></label>
+    <details>
+      <summary>Faturadaki katsayılar</summary>
+      <p class="hint">Her faturada biraz değişir. Kuruşu kuruşuna sonuç için kendi faturandakileri yaz.</p>
+      <label>Düzeltme katsayısı <input id="k" inputmode="decimal" autocomplete="off" value="1,013060"></label>
+      <label>Ortalama fiili üst ısıl değer (kWh/m³) <input id="isil" inputmode="decimal" autocomplete="off" value="10,995804"></label>
+    </details>
+  </form>
+  <div class="result" aria-live="polite">
+    <dl>
+      <div class="main"><dt>Ödenecek tutar (KDV dahil)</dt><dd id="tutar">–</dd></div>
+      <div><dt>Düzeltilmiş tüketim</dt><dd id="sm3">–</dd></div>
+      <div><dt>Ortalama birim fiyat</dt><dd id="birim">–</dd></div>
+      <div><dt>Kademe-2’nin faturaya eklediği</dt><dd id="ek">–</dd></div>
+    </dl>
+  </div>
+</div>
+<p class="error" id="hata" role="alert" hidden></p>
+<p id="uyari" role="status" hidden></p>
+<div id="sonuc">
+  <h2>Ay ay sonuç</h2>
+  <div class="months" id="aylar"></div>
+  <h2>Günlük ortalama tüketim ve limit</h2>
+  <p class="hint">Sm³/gün. Kesikli çizgi o ayın günlük limiti. Kutu çizgiyi geçiyorsa ay limiti aşılmış demektir.</p>
+  <div class="chart" id="grafik"></div>
+  <p class="hint" id="gun" aria-live="polite">Bir günün tahminini görmek için grafiğe dokun.</p>
+</div>
+<div class="notes">
+  <p>Faturada yalnızca dönemin toplamı ölçülür, aylara nasıl bölündüğü ölçülmez. Burada toplam, BOTAŞ’ın yayımladığı günlük ülke gaz çıkışıyla orantılı dağıtılıyor: ülkenin çok gaz kullandığı güne daha çok pay düşüyor. Bu bir tahmindir. Şirketin dağıtımı farklıysa ve limite yakınsan sonuç değişebilir.</p>
+  <p>Günlük limit, aylık limitin ayın gün sayısına bölünüp iki haneye yuvarlanmış halidir. Dönemin limiti, o aya düşen gün sayısı ile günlük limitin çarpımıdır. İlk okuma günü sayılmaz. Limit aşılırsa o aya düşen tüketimin tamamı Kademe-2’den ücretlendirilir.</p>
+  <p>Merkezi sistemde limit hane başına uygulanır, toplam tüketimi hane sayısına bölerek gir. Şehit ailesi ve gaziler gibi muaf aboneler için geçerli değildir. Varsa diğer bedeller ve yuvarlama dahil değildir.</p>
+  <p>Kaynak: <a href="https://ebt.botas.gov.tr/Public/EBT_StokMiktariList.aspx">BOTAŞ EBT</a> (günlük çıkış, <span id="veriSonu"></span> tarihine kadar), <a href="https://igdas.istanbul/musteri-hizmetleri/fiyat-tarifeleri/kademeli-tarife">İGDAŞ kademeli tarife</a> ve <a href="https://igdas.istanbul/musteri-hizmetleri/fiyat-tarifeleri/perakende-satis-fiyatlari">perakende satış fiyatları</a>.</p>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">Oğuzhan Salihoğlu</div></footer>
+<script>
+// Bütün hesap sayfalarının ortak yardımcıları
+
+// "1.250.000,50" veya "2.89" gibi Türkçe/İngilizce yazımları sayıya çevirir
+function sayi(id) {
+  const kutu = document.getElementById(id);
+  let m = kutu.value.replace(/[\s₺%]/g, "");
+  if (m.includes(",")) m = m.replace(/\./g, "").replace(",", ".");
+  else if (!/^-?\d+\.\d{1,2}$/.test(m)) m = m.replace(/\./g, "");
+  const s = m === "" ? NaN : Number(m);
+  kutu.setAttribute("aria-invalid", Number.isFinite(s) ? "false" : "true");
+  return s;
+}
+const bicim = (s, basamak = 2) => s.toLocaleString("tr-TR", { minimumFractionDigits: basamak, maximumFractionDigits: basamak });
+const lira = (s) => bicim(s) + " TL";
+function yaz(id, metin) { document.getElementById(id).textContent = metin; }
+
+// Alanlardan biri değişince hesabı yeniler, sayfa açılınca da bir kez çalıştırır
+function hesapla(islev) {
+  document.querySelectorAll(".fields input, .fields select").forEach((k) => k.addEventListener("input", islev));
+  islev();
+}
+</script>
+<script>
+const VERI = {"ilk":"2025-01-01","cikis":[233159,249940,251370,228624,246849,263711,239019,238963,237444,234129,232908,237385,243758,259857,279341,259015,265140,259245,212677,260591,265318,266013,279148,270976,241122,233447,260435,245193,246692,242331,247150,243092,241343,255279,265833,281349,296103,303764,291672,264800,302363,301525,299773,301718,285489,281141,261548,274165,291376,302412,307449,312527,285150,294635,312414,320580,314350,298808,284606,256688,246702,264241,256466,270364,257657,231231,208997,212240,219858,197137,192861,189131,148642,121880,127330,169346,193365,221988,244871,254729,242507,237863,229404,170836,148402,142192,132801,122203,111283,106921,123851,148823,175325,173742,162314,161549,170193,205968,220289,231147,215413,221462,214724,195252,190572,184666,159331,146706,137301,136381,138891,143322,144149,142918,147829,146729,142045,144610,144906,140304,142607,140505,142136,148761,142737,140780,141482,130411,125980,119588,116247,115017,124645,128806,135332,136854,138974,122224,103594,92922,93221,105523,107610,106644,101623,101223,98550,108055,103117,99208,96903,97140,112880,132232,144732,93301,68575,63358,67194,79682,100180,116149,118568,117597,112542,114529,125365,116619,115681,121144,139508,126897,112593,113476,131735,134517,135307,142297,131631,120402,130583,130461,130793,126462,129597,116861,118940,132734,144390,146710,136979,135965,128845,123308,128127,121785,124388,129129,132899,128306,124901,135713,140087,147077,148098,145864,137872,133531,140553,146964,139109,138892,136236,136210,130397,143359,141924,138677,137798,138523,138991,128680,144151,150577,147019,139981,136943,135082,135581,145877,145048,143883,144364,147466,140578,142042,151300,151887,138754,140037,139704,125726,123650,150671,152505,140815,141066,139154,125796,127978,136252,136500,138050,142756,142092,121485,107993,115010,114452,120262,113461,103128,95042,94530,100600,117088,128961,119989,101301,100604,105593,110362,122417,116903,116542,114685,111394,109553,108203,111155,113483,132987,137414,136829,132656,148185,154791,157477,164643,166351,155513,145257,162408,163343,170433,183165,165781,131967,115244,131762,125971,148997,171908,158546,155193,146733,175043,172908,161232,165897,153114,152861,139546,166265,163250,174700,195871,195156,186098,181106,184254,191251,186727,178019,164196,154910,149952,185812,200088,193502,187945,194733,194263,191628,222089,251775,243658,248103,237971,217263,213029,241566,243192,253303,262333,259075,239480,227283,255298,236357,270173,282995,269092,268072,264474,274463,283094,279834,277116,277254,283522,272334,302025,290294,304399,297605,308908,282600,266833,268646,263223,257673,256426,278220,274182,270555,306600,308338,324959,331481,334097,313000,287832,320076,326547,332405,309440,316109,300012,262490,264714,252328,274352,263480,278546,259320,243153,286100,296177,276693,247548,224330,211210,207652,230720,244046,237750,210156,210576,198699,164662,180653,179614,175224,230005,222749,202605,204789,221445,234124,212779,214111,230290,214026,230947,256150,245024,238721,227481,226945,222364,215382,231307,224353,222423,224541,221440,216300,204343,219175,221387,178517,175125,184476,196822,189725,207021,216386,213243,206074,177107,188730,183757,195602,214659,198838,194801,188313,185763,187439,190114,189273,185080,179679,187091,188543,192794,187957,180255,173427,159916,145719,140068,132610,154986,157592,161191,156167,155301,148719,138632,119902,114451,119607,101672,120739,137640,156195,180161,195889,175110,140378,137934,138655,137093,131492,129228,130428,125894,121778,113529,120286,145280,131820,112567,106651,118241,101441,95020,93283,91319,90878,95357,101130,103299,99526,117434,117527,133923,124753,106766,99187,99171,105352,108065,115940,116305,115829,108519,108030,119694,114062,116085,119723,111892,101249,100709,103340,102849,97180,92871,97908,99974,96864,108877,112354,104894,117757,121611,116003,114892,117859,105350,114863,116642,120826,109169,100900,106143,110203,103314,98002,94266,86612,95658,109268,116696,109611,114207,101387,93584,83579,87629,80226,79606,80685,79885,80076,81889,87397,87660,87440,94724,103688,96809,96714,102983,88013,73570,75143,76134,74875,97590,97018,102870,104906,102025,101402,100317,95731,98188,98965,105085,109464,104444,87797,82805,91117,91130,101292,95023,90320,87468,86531,88266,91593,107343,110061,115079,106122,105027,92065,90500,90067,76950,94185,82954,91274,109065,97753,87708,103532,113920,104695,93082,86729,100218,127100,106194,101189,94728,88844,108071,117990,120801,121505,125492,114737,117216,121300,124827,127597,125658,128908,140421,140009,143474,157751,165334,157703,157776,144120,139318,134815,153686,159753,158059,161233,164299,146650,152941,148831,154917,163620,179104,187918,193015,230676,244369,234751,198974,162876,150468,169355,191152,179040,165016,169690,167650,147011,133718,167986,206163,237585,235490,216984,211232,214778,243159,272855,269228,269612,283604,257791,246786,268793,320856,328014,311326,293901,252916,257380,287023,283742,284756,294712,279813,252767],"aylar":{"2026-04":[192.55,13.45693,20.83193],"2026-05":[119.96,13.509022,20.884022],"2026-06":[45.45,13.623438,20.998438],"2026-07":[31.1,13.672201,21.047201],"2026-08":[26.72,13.700915,21.075915],"2026-09":[29.23,13.753053,21.128053],"2026-10":[43.73,13.807908,21.182908],"2026-11":[136.01,13.863772,21.238772],"2026-12":[259.35,13.943545,21.318545],"2027-01":[260.54,null,null],"2027-02":[286.77,null,null],"2027-03":[278.29,null,null]}};
+const KDV = 1.2, BAZ_ISIL = 10.64; // Tarife fiyatları 10,64 kWh/Sm³ içindir
+const AY_ADI = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const GUN = 864e5;
+const t0 = Date.parse(VERI.ilk), veriSonu = t0 + (VERI.cikis.length - 1) * GUN;
+const iso = (t) => new Date(t).toISOString().slice(0, 10);
+const kisa = (t) => new Date(t).getUTCDate() + " " + AY_ADI[new Date(t).getUTCMonth()];
+const cikis = (t) => VERI.cikis[Math.round((t - t0) / GUN)];
+const birYilOnce = (t) => { const d = new Date(t); return Date.UTC(d.getUTCFullYear() - 1, d.getUTCMonth(), d.getUTCDate()); };
+const ayAnahtarlari = Object.keys(VERI.aylar).sort();
+const fiyatliAylar = ayAnahtarlari.filter((a) => VERI.aylar[a][1]);
+// "1,013060" gibi katsayılarda nokta her zaman ondalık ayıracıdır
+function katsayi(id) {
+  const kutu = document.getElementById(id), s = Number(kutu.value.trim().replace(",", ".") || NaN);
+  kutu.setAttribute("aria-invalid", s > 0 ? "false" : "true");
+  return s;
+}
+
+function hesap() {
+  const ilk = Date.parse(document.getElementById("ilk").value), son = Date.parse(document.getElementById("son").value);
+  const m3 = sayi("tuketim"), k = katsayi("k"), isil = katsayi("isil");
+  if (!ilk || !son) return { hata: "İki okuma tarihini de gir." };
+  if (son <= ilk) return { hata: "Son okuma, ilk okumadan sonra olmalı." };
+  if (ilk < Date.parse("2026-04-04")) return { hata: "Kademeli tarife 4 Nisan 2026’da başladı. Daha eski dönemler hesaplanamıyor." };
+  if (son - ilk > 100 * GUN) return { hata: "Okuma dönemi en fazla 100 gün olabilir." };
+  if (iso(son).slice(0, 7) > ayAnahtarlari[ayAnahtarlari.length - 1]) return { hata: "Bu dönemin limitleri henüz yayımlanmadı." };
+  if (!(m3 > 0 && k > 0 && isil > 0)) return { hata: "Tüketimi ve katsayıları sayı olarak gir." };
+
+  const gunler = [];
+  for (let t = ilk + GUN; t <= son; t += GUN) gunler.push(t);
+  const tahmini = son > veriSonu; // Ülke verisi henüz yoksa bütün dönem için geçen yılın aynı günleri
+  const agirlik = gunler.map((t) => cikis(tahmini ? birYilOnce(t) : t));
+  if (agirlik.some((a) => !a)) return { hata: "Bu dönem için günlük ülke tüketimi verisi yok." };
+  const toplam = agirlik.reduce((a, b) => a + b, 0), sm3 = m3 * k;
+
+  const aylar = [];
+  gunler.forEach((t, i) => {
+    const anahtar = iso(t).slice(0, 7);
+    let ay = aylar[aylar.length - 1];
+    if (!ay || ay.anahtar !== anahtar) aylar.push((ay = { anahtar, bas: t, gun: 0, tuketim: 0, gunluk: [] }));
+    const pay = (sm3 * agirlik[i]) / toplam;
+    ay.son = t; ay.gun++; ay.tuketim += pay; ay.gunluk.push(pay);
+  });
+  let fiyatYok = false;
+  for (const ay of aylar) {
+    const d = new Date(ay.bas), [aylik, k1, k2] = VERI.aylar[ay.anahtar];
+    if (!k1) fiyatYok = true;
+    const f = k1 ? [k1, k2] : VERI.aylar[fiyatliAylar[fiyatliAylar.length - 1]].slice(1);
+    ay.ad = AY_ADI[d.getUTCMonth()];
+    ay.aylik = aylik;
+    ay.gunlukLimit = Math.round((aylik / new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()) * 100) / 100;
+    ay.limit = ay.gunlukLimit * ay.gun;
+    ay.asti = ay.tuketim > ay.limit;
+    ay.esitteAsti = (sm3 / gunler.length) > ay.gunlukLimit;
+    const carpan = (isil / BAZ_ISIL) * KDV;
+    ay.fiyat = f[ay.asti ? 1 : 0] * carpan;
+    ay.tutar = ay.tuketim * ay.fiyat;
+    ay.ek = ay.asti ? ay.tuketim * (f[1] - f[0]) * carpan : 0;
+  }
+  return { aylar, sm3, tahmini, fiyatYok, tutar: aylar.reduce((a, b) => a + b.tutar, 0), ek: aylar.reduce((a, b) => a + b.ek, 0) };
+}
+
+const ogesi = (etiket, metin, sinif) => { const o = document.createElement(etiket); if (metin) o.textContent = metin; if (sinif) o.className = sinif; return o; };
+let sonHesap = null;
+
+function kartlar(aylar) {
+  const kap = document.getElementById("aylar");
+  kap.textContent = "";
+  for (const ay of aylar) {
+    const kart = ogesi("div", "", "month" + (ay.asti ? " over" : ""));
+    kart.append(ogesi("h3", ay.ad));
+    kart.append(ogesi("p", (ay.gun > 1 ? kisa(ay.bas).split(" ")[0] + "–" : "") + kisa(ay.son) + ", " + ay.gun + " gün", "hint"));
+    const dl = ogesi("dl");
+    for (const [ad, deger] of [
+      ["Tüketim", bicim(ay.tuketim, 1) + " Sm³"],
+      ["Günlük ortalama", bicim(ay.tuketim / ay.gun) + " Sm³"],
+      ["Günlük limit", bicim(ay.gunlukLimit) + " Sm³"],
+      ["Bu günlerin limiti", bicim(ay.limit, 1) + " Sm³"],
+      ["Birim fiyat", bicim(ay.fiyat) + " TL/Sm³"],
+      ["Tutar", lira(ay.tutar)],
+    ]) { const s = ogesi("div"); s.append(ogesi("dt", ad), ogesi("dd", deger)); dl.append(s); }
+    kart.append(ogesi("p", ay.asti ? "Limiti aştı: tamamı Kademe-2" : "Limiti aşmadı: Kademe-1", "verdict"), dl);
+    kap.append(kart);
+  }
+}
+
+function grafik(aylar) {
+  const kap = document.getElementById("grafik"), G = kap.clientWidth;
+  const Y = 270, sol = 30, ust = 26, alt = 28, taban = Y - alt, gunSayisi = aylar.reduce((a, b) => a + b.gun, 0);
+  const enBuyuk = Math.max(...aylar.map((a) => Math.max(a.gunlukLimit, a.tuketim / a.gun)));
+  const us = Math.pow(10, Math.floor(Math.log10(enBuyuk / 4))), adim = [1, 2, 5, 10].map((c) => c * us).find((c) => enBuyuk / c <= 5);
+  const tavan = Math.ceil((enBuyuk * 1.05) / adim) * adim;
+  const x = (g) => sol + (g / gunSayisi) * (G - sol), y = (d) => taban - (d / tavan) * (taban - ust);
+  let s = "";
+  const yazi = (px, py, metin, konum = "start", sinif = "") => { s += `<text x="${px.toFixed(1)}" y="${py.toFixed(1)}" text-anchor="${konum}" class="${sinif}">${metin}</text>`; };
+  for (let d = 0; d <= tavan + adim / 1e3; d += adim) {
+    s += `<line x1="${sol}" x2="${G}" y1="${y(d)}" y2="${y(d)}" stroke="var(--line)"/>`;
+    yazi(sol - 8, y(d) + 5, bicim(d, adim < 0.1 ? 2 : adim < 1 ? 1 : 0), "end");
+  }
+  let g = 0;
+  aylar.forEach((ay, i) => {
+    const a = x(g) + (i ? 1 : 0), b = x(g + ay.gun) - (i < aylar.length - 1 ? 1 : 0), en = b - a, orta = (a + b) / 2;
+    const ort = ay.tuketim / ay.gun, yo = y(ort), yl = y(ay.gunlukLimit), boy = taban - yo;
+    s += `<rect x="${a}" y="${yo}" width="${en}" height="${boy}" fill="var(--${ay.asti ? "over" : "under"})"/>`;
+    s += `<line x1="${a}" x2="${b}" y1="${yl}" y2="${yl}" stroke="${ay.asti ? "#fff" : "var(--ink)"}" stroke-width="2" stroke-dasharray="8 6"/>`;
+    if (en > 92) {
+      // Limit yazısı çizginin hemen üstünde; kutunun içinde kalacak yer yoksa altında
+      const limitAltta = ay.asti && yl - yo < 22;
+      yazi(a + 8, limitAltta ? yl + 18 : yl - 7, "limit " + bicim(ay.gunlukLimit), "start", ay.asti ? "on" : "strong");
+      if (ay.asti) yazi(orta, yo - 8, bicim(ort) + "/gün", "middle", "strong");
+      else if (boy > 30) yazi(orta, yo + boy / 2 + 5, bicim(ort) + "/gün", "middle", "strong on");
+    }
+    if (i === 0 || en > 60) yazi(a, taban + 20, kisa(ay.bas).slice(0, -(ay.ad.length - 3) || undefined));
+    if (i === aylar.length - 1 && en > 120) yazi(G, taban + 20, kisa(ay.son).slice(0, -(ay.ad.length - 3) || undefined), "end");
+    g += ay.gun;
+  });
+  s += `<line x1="${sol}" x2="${G}" y1="${taban}" y2="${taban}" stroke="var(--soft)"/>`;
+  const ozet = aylar.map((a) => `${a.ad}: günde ${bicim(a.tuketim / a.gun)}, limit ${bicim(a.gunlukLimit)} Sm³`).join(". ");
+  kap.innerHTML = `<svg viewBox="0 0 ${G} ${Y}" height="${Y}" role="img" aria-label="${ozet}">${s}</svg>`;
+  const svg = kap.firstChild, gunler = aylar.flatMap((a) => a.gunluk.map((d, i) => [a.bas + i * GUN, d]));
+  const goster = (o) => {
+    const i = Math.floor(((o.clientX - svg.getBoundingClientRect().left - sol) / (G - sol)) * gunSayisi);
+    if (gunler[i]) yaz("gun", kisa(gunler[i][0]) + ": tahmini " + bicim(gunler[i][1]) + " Sm³");
+  };
+  svg.addEventListener("pointermove", goster);
+  svg.addEventListener("pointerdown", goster);
+}
+
+yaz("veriSonu", kisa(veriSonu) + " " + new Date(veriSonu).getUTCFullYear());
+hesapla(() => {
+  const h = hesap(), hata = document.getElementById("hata"), uyari = document.getElementById("uyari");
+  hata.hidden = !h.hata;
+  hata.textContent = h.hata || "";
+  document.getElementById("sonuc").hidden = !!h.hata;
+  sonHesap = h.hata ? null : h;
+  if (h.hata) { uyari.hidden = true; ["tutar", "sm3", "birim", "ek"].forEach((id) => yaz(id, "–")); return; }
+  yaz("tutar", lira(h.tutar));
+  yaz("sm3", bicim(h.sm3) + " Sm³");
+  yaz("birim", bicim(h.tutar / h.sm3) + " TL/Sm³");
+  yaz("ek", lira(h.ek));
+  const u = [];
+  const degisen = h.aylar.filter((a) => a.asti !== a.esitteAsti);
+  if (degisen.length) u.push(`Sınırdasın: tüketim günlere eşit dağıtılsaydı ${degisen.map((a) => a.ad).join(" ve ")} için sonuç tersine dönerdi.`);
+  if (h.tahmini) u.push("Dönemin tamamı için günlük ülke verisi henüz yok, dağıtımda geçen yılın aynı günleri kullanıldı.");
+  if (h.fiyatYok) u.push("Açıklanmamış ay fiyatı yerine bilinen son ayın fiyatı kullanıldı. Ocak–Mart limitleri BOTAŞ’ın Nisan 2026 tablosundandır, güncellenebilir.");
+  uyari.hidden = !u.length;
+  uyari.textContent = u.join(" ");
+  uyari.className = "error";
+  kartlar(h.aylar);
+  grafik(h.aylar);
+  yaz("gun", "Bir günün tahminini görmek için grafiğe dokun.");
+});
+addEventListener("resize", () => sonHesap && grafik(sonHesap.aylar));
+</script>
+</body>
+</html>
