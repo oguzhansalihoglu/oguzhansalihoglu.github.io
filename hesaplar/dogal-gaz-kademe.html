@@ -190,6 +190,11 @@ figcaption { color: var(--soft); font-size: .9375rem; line-height: 1.45; margin-
 .legend .gecen::before { height: 3px; vertical-align: .2em; background: var(--gecen); }
 .legend .buyil::before { height: 3px; vertical-align: .2em; background: var(--buyil); }
 .readout { min-height: 1.6em; margin-top: .5rem; font-variant-numeric: tabular-nums; }
+
+/* Yan yana iki alan (tüketim m³/kWh, katsayılar) */
+.fields .ikili { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .75rem; }
+.fields .ikili .hint { grid-column: 1 / -1; }
+.fields .ikili label { align-content: space-between; }
 </style>
 </head>
 <body>
@@ -203,12 +208,18 @@ figcaption { color: var(--soft); font-size: .9375rem; line-height: 1.45; margin-
     <label id="ilceAlani" hidden>İlçe <select id="ilce"></select><span class="hint">Bazı ilçelerin Aralık limiti ilden farklı</span></label>
     <label>İlk okuma tarihi <input id="ilk" type="date" value="2026-10-09" min="2026-04-04"></label>
     <label>Son okuma tarihi <input id="son" type="date" value="2026-11-10" min="2026-04-05"></label>
-    <label>Toplam tüketim (m³) <input id="tuketim" inputmode="decimal" autocomplete="off" value="83"><span class="hint">Faturada “Sayaçtan Ölçülen Hacim”</span></label>
-    <details>
-      <summary>Faturadaki katsayılar ve birim fiyat</summary>
-      <p class="hint">Her faturada biraz değişir. Kuruşu kuruşuna sonuç için kendi faturandakileri yaz.</p>
+    <div class="ikili">
+      <label>Tüketim (m³) <input id="tuketim" inputmode="decimal" autocomplete="off" value="83"></label>
+      <label>Tüketim (kWh) <input id="kwh" inputmode="decimal" autocomplete="off"></label>
+      <span class="hint">Birini yaz, öteki aşağıdaki katsayılarla hesaplanır. Faturada “Sayaçtan Ölçülen Hacim” ve “Tüketilen Enerji Miktarı”.</span>
+    </div>
+    <div class="ikili">
       <label>Düzeltme katsayısı <input id="k" inputmode="decimal" autocomplete="off" value="1,013060"></label>
-      <label>Ortalama fiili üst ısıl değer (kWh/m³) <input id="isil" inputmode="decimal" autocomplete="off" value="10,995804"></label>
+      <label>Üst ısıl değer (kWh/Sm³) <input id="isil" inputmode="decimal" autocomplete="off" value="10,995804"></label>
+      <span class="hint">Her faturada biraz değişir. Kuruşu kuruşuna sonuç için kendi faturandakileri yaz. kWh = m³ × düzeltme katsayısı × üst ısıl değer.</span>
+    </div>
+    <details>
+      <summary>Birim fiyat</summary>
       <label>Kademe-1 birim fiyatı (TL/Sm³, KDV hariç) <input id="fiyat" inputmode="decimal" autocomplete="off"><span class="hint" id="fiyatNotu"></span></label>
     </details>
   </form>
@@ -274,6 +285,7 @@ const cikis = (t) => VERI.cikis[Math.round((t - t0) / GUN)];
 const birYilOnce = (t) => { const d = new Date(t); return Date.UTC(d.getUTCFullYear() - 1, d.getUTCMonth(), d.getUTCDate()); };
 const ayAnahtarlari = VERI.aylar, kutu = (id) => document.getElementById(id);
 const seciliIl = () => VERI.iller[kutu("il").value];
+let kaynak = "tuketim"; // Kullanıcının en son yazdığı tüketim alanı: m³ ("tuketim") ya da "kwh"
 
 // Fiyatı bulunamayan bölgeler için bilinen bütün şirketlerin ortalaması
 const hepsi = Object.values(VERI.iller).flatMap((i) => i.sirketler.map((s) => s[2]));
@@ -296,6 +308,13 @@ function ilDegisti() {
   secenekler("ilce", [["", "Merkez ve diğer ilçeler"], ...Object.keys(il.ilceler).map((a) => [a, a])]);
   kutu("k").value = bicim(tahminiKatsayi(il), kutu("il").value === "İstanbul" ? 6 : 3);
   kutu("fiyat").value = "";
+  esitle();
+}
+// Yazılan tüketim alanından ötekini katsayılarla doldurur
+function esitle() {
+  const k = katsayi("k"), isil = katsayi("isil"), deger = sayi(kaynak), hedef = kutu(kaynak === "kwh" ? "tuketim" : "kwh");
+  hedef.value = deger > 0 && k > 0 && isil > 0 ? bicim(kaynak === "kwh" ? deger / isil / k : deger * k * isil) : "";
+  hedef.setAttribute("aria-invalid", "false");
 }
 
 // "1,013060" gibi katsayılarda nokta her zaman ondalık ayıracıdır
@@ -307,13 +326,13 @@ function katsayi(id) {
 
 function hesap() {
   const ilk = Date.parse(document.getElementById("ilk").value), son = Date.parse(document.getElementById("son").value);
-  const m3 = sayi("tuketim"), k = katsayi("k"), isil = katsayi("isil");
+  const girdi = sayi(kaynak), k = katsayi("k"), isil = katsayi("isil");
   if (!ilk || !son) return { hata: "İki okuma tarihini de gir." };
   if (son <= ilk) return { hata: "Son okuma, ilk okumadan sonra olmalı." };
   if (ilk < Date.parse("2026-04-04")) return { hata: "Kademeli tarife 4 Nisan 2026’da başladı. Daha eski dönemler hesaplanamıyor." };
   if (son - ilk > 100 * GUN) return { hata: "Okuma dönemi en fazla 100 gün olabilir." };
   if (iso(son).slice(0, 7) > ayAnahtarlari[ayAnahtarlari.length - 1]) return { hata: "Bu dönemin limitleri henüz yayımlanmadı." };
-  if (!(m3 > 0 && k > 0 && isil > 0)) return { hata: "Tüketimi ve katsayıları sayı olarak gir." };
+  if (!(girdi > 0 && k > 0 && isil > 0)) return { hata: "Tüketimi ve katsayıları sayı olarak gir." };
 
   const elle = kutu("fiyat").value.trim() ? katsayi("fiyat") : null;
   if (elle !== null && !(elle > 0)) return { hata: "Birim fiyatı sayı olarak gir ya da boş bırak." };
@@ -326,7 +345,7 @@ function hesap() {
   const tahmini = son > veriSonu; // Ülke verisi henüz yoksa bütün dönem için geçen yılın aynı günleri
   const agirlik = gunler.map((t) => cikis(tahmini ? birYilOnce(t) : t));
   if (agirlik.some((a) => !a)) return { hata: "Bu dönem için günlük ülke tüketimi verisi yok." };
-  const toplam = agirlik.reduce((a, b) => a + b, 0), sm3 = m3 * k;
+  const toplam = agirlik.reduce((a, b) => a + b, 0), sm3 = kaynak === "kwh" ? girdi / isil : girdi * k;
 
   const aylar = [];
   gunler.forEach((t, i) => {
@@ -424,6 +443,8 @@ function grafik(aylar) {
 kutu("il").replaceChildren(...Object.keys(VERI.iller).sort((a, b) => a.localeCompare(b, "tr")).map((a) => new Option(a, a, a === "İstanbul", a === "İstanbul")));
 ilDegisti();
 kutu("il").addEventListener("input", ilDegisti); // hesapla() dinleyicisinden önce eklenmeli
+["tuketim", "kwh"].forEach((id) => kutu(id).addEventListener("input", () => { kaynak = id; esitle(); }));
+["k", "isil"].forEach((id) => kutu(id).addEventListener("input", esitle));
 yaz("veriSonu", kisa(veriSonu) + " " + new Date(veriSonu).getUTCFullYear());
 hesapla(() => {
   const h = hesap(), hata = document.getElementById("hata"), uyari = document.getElementById("uyari");

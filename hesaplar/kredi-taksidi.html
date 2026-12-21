@@ -190,6 +190,11 @@ figcaption { color: var(--soft); font-size: .9375rem; line-height: 1.45; margin-
 .legend .gecen::before { height: 3px; vertical-align: .2em; background: var(--gecen); }
 .legend .buyil::before { height: 3px; vertical-align: .2em; background: var(--buyil); }
 .readout { min-height: 1.6em; margin-top: .5rem; font-variant-numeric: tabular-nums; }
+
+/* Yan yana iki alan (tüketim m³/kWh, katsayılar) */
+.fields .ikili { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .75rem; }
+.fields .ikili .hint { grid-column: 1 / -1; }
+.fields .ikili label { align-content: space-between; }
 </style>
 </head>
 <body>
