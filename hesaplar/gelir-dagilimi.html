@@ -197,11 +197,12 @@ figcaption { color: var(--soft); font-size: .9375rem; line-height: 1.45; margin-
 .fields .ikili label { align-content: space-between; }
 
 /* Gelir dağılımı: beş gelir grubu, düşükten yükseğe */
-:root { --d1: #86b6cc; --d2: #5a98b6; --d3: #377a9b; --d4: #1c5d7c; --d5: #0a3d54; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --d1: #34657c; --d2: #47829d; --d3: #64a2bf; --d4: #8fc5dd; --d5: #c9e8f5; } }
-:root[data-theme="dark"] { --d1: #34657c; --d2: #47829d; --d3: #64a2bf; --d4: #8fc5dd; --d5: #c9e8f5; }
+:root { --sen: #d42a2a; --d1: #86b6cc; --d2: #5a98b6; --d3: #377a9b; --d4: #1c5d7c; --d5: #0a3d54; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sen: #ff4f47; --d1: #34657c; --d2: #47829d; --d3: #64a2bf; --d4: #8fc5dd; --d5: #c9e8f5; } }
+:root[data-theme="dark"] { --sen: #ff4f47; --d1: #34657c; --d2: #47829d; --d3: #64a2bf; --d4: #8fc5dd; --d5: #c9e8f5; }
 .legend :is(.sen, .d1, .d2, .d3, .d4, .d5)::before { width: .75em; height: .75em; border-radius: 50%; }
-.legend .sen::before { background: var(--buyil); }
+.legend .sen::before { background: var(--sen); }
+.chart .senYazi { font-size: 16px; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; }
 .legend .d1::before { background: var(--d1); }
 .legend .d2::before { background: var(--d2); }
 .legend .d3::before { background: var(--d3); }
@@ -216,7 +217,7 @@ figcaption { color: var(--soft); font-size: .9375rem; line-height: 1.45; margin-
 <section class="page"><div class="wrap"><h1>Türkiye gelir dağılımında neredesin?</h1><p class="date">Hane geliri ve kişi sayısından, hanenin 2026 gelir dağılımındaki tahmini yerini hesaplar.</p><div class="calc">
   <form class="fields" onsubmit="return false">
     <label>Hanenin bu yılki net geliri (TL) <input id="gelir" inputmode="decimal" autocomplete="off" value="1.000.000"><span class="hint"><span id="aylik"></span>Evdeki herkesin 2026 boyunca aldığı maaş, prim, emekli aylığı, kira, faiz, ticari kazanç ve yardımlarının toplamı.</span></label>
-    <label>Oturduğun evin yıllık kira değeri (TL) <input id="kira" inputmode="decimal" autocomplete="off" value="0"><span class="hint">Kiracıysan 0 yaz. Ev senin ya da ücretsiz oturuyorsan, kiraya verilse bir yılda getireceği tutar. TÜİK bunu gelir sayar. Konut kredin varsa yıllık faizini düş.</span></label>
+    <label>Ev sahibiysen oturduğun evin yıllık kira değeri (TL) <input id="kira" inputmode="decimal" autocomplete="off" value="0"><span class="hint">Kiracıysan 0 yaz. Ev senin ya da ücretsiz oturuyorsan, kiraya verilse bir yılda getireceği tutar. TÜİK bunu gelir sayar. Konut kredin varsa yıllık faizini düş.</span></label>
     <div class="ikili">
       <label>Hanedeki kişi <input id="kisi" inputmode="numeric" autocomplete="off" value="2"></label>
       <label>14 yaş altı çocuk <input id="cocuk" inputmode="numeric" autocomplete="off" value="0"></label>
@@ -238,9 +239,9 @@ figcaption { color: var(--soft); font-size: .9375rem; line-height: 1.45; margin-
   <p class="lead" id="ozetCumle"></p>
   <figure class="chart" id="sekil">
     <div class="legend"><span class="sen">Sen</span><span class="d1">En düşük %20</span><span class="d2">2. %20</span><span class="d3">3. %20</span><span class="d4">4. %20</span><span class="d5">En yüksek %20</span></div>
-    <div id="grafik"></div>
+    <div id="grafik" style="margin-top:.75rem"></div>
     <p class="readout" id="okuma" aria-live="polite"></p>
-    <figcaption>Her nokta nüfusun %1’i. Yükseklik, eşdeğer kişi başına yıllık gelir (bin TL). 2026 tahmini.</figcaption>
+    <figcaption>Eşdeğer kişi başına yıllık gelir, bin TL. Eğri ne kadar yüksekse o gelirde o kadar çok kişi var. 2026 tahmini; grafik 2 milyon TL’de biter.</figcaption>
   </figure>
   <details style="margin-top:1.5rem">
     <summary>Tablo olarak gör</summary>
@@ -321,7 +322,6 @@ function yuzdelik(f) {
   for (let i = 0; i < 60; i++) { const o = (a + b) / 2; if (1 - ustPay(o) < f) a = o; else b = o; }
   return (a + b) / 2;
 }
-const NOKTALAR = Array.from({ length: 100 }, (_, i) => yuzdelik((i + 0.5) / 100));
 const SINIRLAR = [0.2, 0.4, 0.6, 0.8].map(yuzdelik);
 
 // Ünlü uyumu: %10,7’lik, %3’lük, %6’lık, %9’luk
@@ -356,52 +356,56 @@ function hesap() {
     sira: Math.min(NUFUS, Math.round(ham / kat) * kat), // 3 anlamlı basamak
     yuzde: kisalt(Math.max(0.01, Number((100 * ust).toFixed(ust < 0.01 ? 2 : 1)))),
     grup: Math.min(4, Math.floor(alt * 5 + 1e-12)),
-    nokta: Math.min(99, Math.floor(alt * 100)), // 100 noktadan hangisi
+    nokta: Math.min(99, Math.floor(alt * 100)), // 100 kişi olsaydı altında kalan
   };
 }
 
-const ARALIK = 1e5, TAVAN = 2e6, SATIR = TAVAN / ARALIK; // Son satır 2 milyon TL ve üstü
+const TAVAN = 2e6; // Excel'deki gibi grafik 2 milyon TL'de biter
 const bin = (s) => bicim(s / 1000, 0);
+// Eğrinin yüksekliği: o gelirdeki nüfus yoğunluğu (Excel'deki BETA.DIST(…; FALSE) hesabı)
+function yogunluk(oran) {
+  if (oran <= 0) return 0;
+  const t = Math.pow(oran, A);
+  return (A / oran) * Math.exp(LOG_B + P * Math.log(t / (1 + t)) - Q * Math.log(1 + t));
+}
 function ciz(h) {
-  const kap = kutu("grafik"), G = Math.min(kap.clientWidth, 620), sol = 46, sag = 40, ust = 8, alt = 10;
-  const satirlar = Array.from({ length: SATIR + 1 }, () => []);
-  const yer = (x) => Math.min(SATIR, Math.floor(x / ARALIK));
-  // Kullanıcı kendi yüzdesinin noktasıdır; o nokta kullanıcının gerçek gelirine konur
-  NOKTALAR.forEach((n, i) => satirlar[yer(i === h.nokta ? h.x : n * h.olcek)].push(i));
-  const enCok = Math.max(...satirlar.map((s) => s.length)), adim = Math.min(24, (G - sol - sag) / enCok);
-  const boy = Math.max(14, Math.min(20, adim)), H = ust + alt + (SATIR + 1) * boy, y = (r) => H - alt - r * boy;
-  let s = "", senin = "";
-  for (let r = 0; r <= SATIR; r += 2) {
-    s += `<line x1="${sol}" x2="${G}" y1="${y(r)}" y2="${y(r)}" stroke="var(--line)"/>`;
-    s += `<text x="${sol - 8}" y="${y(r) + 5}" text-anchor="end">${bin(r * ARALIK)}${r === SATIR ? "+" : ""}</text>`;
-  }
-  s += `<rect id="secili" x="${sol}" width="${G - sol}" height="${boy}" fill="var(--aralik)" visibility="hidden"/>`;
-  const yaricap = Math.min(adim, boy) / 2 - 1, merkez = (k) => sol + 4 + adim * (k + 0.5);
-  satirlar.forEach((liste, r) => {
-    const cy = y(r) - boy / 2;
-    liste.forEach((i, k) => {
-      if (i === h.nokta) senin = `<circle cx="${merkez(k)}" cy="${cy}" r="${yaricap + 3}" fill="var(--buyil)" stroke="var(--bg)" stroke-width="2"/>`;
-      else s += `<circle cx="${merkez(k)}" cy="${cy}" r="${yaricap}" fill="var(--d${Math.floor(i / 20) + 1})"/>`;
-    });
-    const ad = [];
-    if (r === yer(h.x)) ad.push("Sen");
-    if (r === yer(MEDYAN_2025 * (1 + ARTIS))) ad.push("medyan");
-    if (r === yer(ORTALAMA_2025 * (1 + ARTIS))) ad.push("ortalama");
-    if (ad.length) s += `<text x="${merkez(liste.length) - adim / 2 + 7}" y="${cy + 5}" class="${ad[0] === "Sen" ? "strong" : ""}">${ad.join(" · ")}</text>`;
+  const kap = kutu("grafik"), G = Math.min(kap.clientWidth, 760), H = 330, ust = 72, taban = H - 28, kenar = 10;
+  const px = (x) => kenar + (Math.min(x, TAVAN) / TAVAN) * (G - 2 * kenar);
+  const gelir = (p) => (Math.max(0, Math.min(1, (p - kenar) / (G - 2 * kenar)))) * TAVAN;
+  const d = (x) => yogunluk(x / h.olcek);
+  let tepe = 0;
+  for (let x = 0; x <= TAVAN; x += 5000) tepe = Math.max(tepe, d(x));
+  const y = (x) => taban - (d(x) / tepe) * (taban - ust);
+  const egri = (a, b) => { const n = []; for (let i = 0; i <= 80; i++) { const x = a + ((b - a) * i) / 80; n.push(`${px(x).toFixed(1)},${y(x).toFixed(1)}`); } return n.join("L"); };
+  let s = "";
+  // Beş gelir grubu, aralarında ince boşluk
+  const sinir = [0, ...SINIRLAR.map((n) => Math.min(TAVAN, n * h.olcek)), TAVAN];
+  for (let i = 0; i < 5; i++) s += `<path d="M${px(sinir[i])},${taban}L${egri(sinir[i], sinir[i + 1])}L${px(sinir[i + 1])},${taban}Z" fill="var(--d${i + 1})"/>`;
+  sinir.slice(1, 5).forEach((x) => { s += `<line x1="${px(x)}" x2="${px(x)}" y1="${y(x) - 1}" y2="${taban}" stroke="var(--bg)" stroke-width="2"/>`; });
+  s += `<line x1="${kenar}" x2="${G - kenar}" y1="${taban}" y2="${taban}" stroke="var(--soft)"/>`;
+  [0, 5e5, 1e6, 1.5e6, 2e6].forEach((x, i) => { s += `<text x="${px(x) + (i === 0 ? -4 : i === 4 ? kenar : 0)}" y="${taban + 20}" text-anchor="${i === 0 ? "start" : i === 4 ? "end" : "middle"}">${bin(x)}</text>`; });
+  [["Medyan", MEDYAN_2025, 14], ["Ortalama", ORTALAMA_2025, 34]].forEach(([ad, deger, satir]) => {
+    const x = deger * (1 + ARTIS);
+    s += `<line x1="${px(x)}" x2="${px(x)}" y1="${satir - 11}" y2="${taban}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+    s += `<text x="${px(x) + 7}" y="${satir}">${ad} ${bin(x)} bin TL</text>`;
   });
-  kap.innerHTML = `<svg viewBox="0 0 ${G} ${H}" style="width:${G}px" height="${H}" role="img" aria-label="${kutu("ozetCumle").textContent}">${s}${senin}</svg>`;
+  s += `<line id="imlec" y1="${ust - 10}" y2="${taban}" stroke="var(--soft)" visibility="hidden"/>`;
+  // Kullanıcı: eğrinin üstünde kırmızı nokta, etiketi üstteki kendi satırında
+  const sx = px(h.x), sola = sx > G - 190;
+  s += `<line x1="${sx}" x2="${sx}" y1="46" y2="${taban}" stroke="var(--sen)" stroke-width="2"/>`;
+  s += `<text x="${sx + (sola ? -8 : 8)}" y="57" text-anchor="${sola ? "end" : "start"}" class="strong senYazi">Sen: ${bicim(h.x, 0)} TL${h.x > TAVAN ? " →" : ""}</text>`;
+  s += `<circle cx="${sx}" cy="${y(Math.min(h.x, TAVAN))}" r="9" fill="var(--sen)" stroke="var(--bg)" stroke-width="2.5"/>`;
+  kap.innerHTML = `<svg viewBox="0 0 ${G} ${H}" style="width:${G}px" height="${H}" role="img" aria-label="${kutu("ozetCumle").textContent}">${s}</svg>`;
 
-  const svg = kap.firstChild, secili = svg.querySelector("#secili");
+  const svg = kap.firstChild, imlec = svg.querySelector("#imlec");
   const goster = (o) => {
-    const r = Math.max(0, Math.min(SATIR, Math.floor((H - alt - (o.clientY - svg.getBoundingClientRect().top)) / boy)));
-    const pay = ustPay((r * ARALIK) / h.olcek) - (r === SATIR ? 0 : ustPay(((r + 1) * ARALIK) / h.olcek));
-    secili.setAttribute("y", y(r + 1));
-    secili.setAttribute("visibility", "visible");
-    yaz("okuma", `${r === SATIR ? bin(TAVAN) + " bin TL ve üstü" : `${bin(r * ARALIK)}–${bin((r + 1) * ARALIK)} bin TL`}: nüfusun %${bicim(pay * 100, 1)} kadarı, ${bicim((pay * NUFUS) / 1e6, 1)} milyon kişi`);
+    const x = Math.round(gelir(o.clientX - svg.getBoundingClientRect().left) / 1e4) * 1e4, altta = (1 - ustPay(x / h.olcek)) * 100;
+    imlec.setAttribute("x1", px(x)); imlec.setAttribute("x2", px(x)); imlec.setAttribute("visibility", "visible");
+    yaz("okuma", `${bicim(x, 0)} TL: altında nüfusun %${bicim(altta, 1)} kadarı, üstünde %${bicim(100 - altta, 1)} kadarı`);
   };
   svg.addEventListener("pointermove", goster);
   svg.addEventListener("pointerdown", goster);
-  yaz("okuma", "Bir gelir aralığındaki kişi sayısını görmek için grafiğe dokun.");
+  yaz("okuma", "Bir gelirin altındaki ve üstündeki nüfus payını görmek için grafiğe dokun.");
 }
 
 function tablo(h) {
@@ -411,6 +415,22 @@ function tablo(h) {
   kutu("tablo").innerHTML = satir("Nüfus grubu", "Yıllık gelir, bin TL", "th") + GRUP.map((g, i) => satir(g, araliklar[i])).join("") +
     satir("Medyan", bin(MEDYAN_2025 * (1 + ARTIS))) + satir("Ortalama", bin(ORTALAMA_2025 * (1 + ARTIS))) + satir("<strong>Sen</strong>", `<strong>${bin(h.x)}</strong>`);
 }
+
+// Yazarken binlik noktaları koyar, imleci aynı rakamın yanında tutar
+function noktala(alan) {
+  let m = alan.value.replace(/[\s₺]/g, "");
+  if (/^\d{4,}\.\d{1,2}$/.test(m)) m = m.replace(".", ","); // yapıştırılan 1234567.50 gibi
+  if (!/^[\d.]+(,\d*)?$/.test(m)) return;
+  const [tam, kurus] = m.replace(/\./g, "").split(",");
+  const yeni = tam.replace(/^0+(?=\d)/, "").replace(/\B(?=(\d{3})+$)/g, ".") + (kurus === undefined ? "" : "," + kurus);
+  if (yeni === alan.value) return;
+  let kalan = alan.value.slice(alan.selectionEnd).replace(/[.\s₺]/g, "").length, yer = yeni.length;
+  while (kalan > 0 && yer > 0) if (yeni[--yer] !== ".") kalan--;
+  if (yeni[yer - 1] === ".") yer--; // geri silme noktada takılmasın
+  alan.value = yeni;
+  alan.setSelectionRange(yer, yer);
+}
+["gelir", "kira"].forEach((id) => kutu(id).addEventListener("input", () => noktala(kutu(id)))); // hesapla() dinleyicisinden önce eklenmeli
 
 let son = null;
 hesapla(() => {
