@@ -195,13 +195,25 @@ figcaption { color: var(--soft); font-size: .9375rem; line-height: 1.45; margin-
 .fields .ikili { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .75rem; }
 .fields .ikili .hint { grid-column: 1 / -1; }
 .fields .ikili label { align-content: space-between; }
+
+/* Gelir dağılımı: beş gelir grubu, düşükten yükseğe */
+:root { --d1: #86b6cc; --d2: #5a98b6; --d3: #377a9b; --d4: #1c5d7c; --d5: #0a3d54; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --d1: #34657c; --d2: #47829d; --d3: #64a2bf; --d4: #8fc5dd; --d5: #c9e8f5; } }
+:root[data-theme="dark"] { --d1: #34657c; --d2: #47829d; --d3: #64a2bf; --d4: #8fc5dd; --d5: #c9e8f5; }
+.legend :is(.sen, .d1, .d2, .d3, .d4, .d5)::before { width: .75em; height: .75em; border-radius: 50%; }
+.legend .sen::before { background: var(--buyil); }
+.legend .d1::before { background: var(--d1); }
+.legend .d2::before { background: var(--d2); }
+.legend .d3::before { background: var(--d3); }
+.legend .d4::before { background: var(--d4); }
+.legend .d5::before { background: var(--d5); }
 </style>
 </head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 <nav class="menu" aria-label="Ana menü"><div class="wrap"><div class="sections"><a href="index.html">Ana sayfa</a><a href="yazilar.html">Yazılar</a><a href="hesaplar.html" aria-current=page>Hesaplar</a><a href="veriler.html">Veriler</a></div></div></nav>
 <main id="icerik">
-<section class="page"><div class="wrap"><h1>Hesaplar</h1><div class="body" style="margin-top:2rem"><dl class="topics"><div><dt class="title"><a href="hesaplar/dogal-gaz-kademe.html">Doğal gaz faturanı hesapla - yeni limitlere göre</a></dt><dd>Okuma tarihleri ve tüketimden, ay ay kademe limitinin aşılıp aşılmadığını ve ödenecek tutarı hesaplar. 81 ilin konut aboneleri için.</dd></div><div><dt class="title"><a href="hesaplar/kredi-taksidi.html">Kredi taksidi</a></dt><dd>Eşit taksitli bir kredinin aylık taksitini, toplam ödemesini ve ödeme planını gösterir.</dd></div></dl></div></div></section>
+<section class="page"><div class="wrap"><h1>Hesaplar</h1><div class="body" style="margin-top:2rem"><dl class="topics"><div><dt class="title"><a href="hesaplar/dogal-gaz-kademe.html">Doğal gaz faturanı hesapla - yeni limitlere göre</a></dt><dd>Okuma tarihleri ve tüketimden, ay ay kademe limitinin aşılıp aşılmadığını ve ödenecek tutarı hesaplar. 81 ilin konut aboneleri için.</dd></div><div><dt class="title"><a href="hesaplar/kredi-taksidi.html">Kredi taksidi</a></dt><dd>Eşit taksitli bir kredinin aylık taksitini, toplam ödemesini ve ödeme planını gösterir.</dd></div><div><dt class="title"><a href="hesaplar/gelir-dagilimi.html">Türkiye gelir dağılımında neredesin?</a></dt><dd>Hane geliri ve kişi sayısından, hanenin 2026 gelir dağılımındaki tahmini yerini hesaplar.</dd></div></dl></div></div></section>
 </main>
 <footer><div class="wrap">Oğuzhan Salihoğlu</div></footer>
 <script data-goatcounter="https://oguzhan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

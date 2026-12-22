@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Türkiye gelir dağılımında neredesin? | Oğuzhan Salihoğlu</title>
+<meta name="description" content="Hane geliri ve kişi sayısından, hanenin 2026 gelir dağılımındaki tahmini yerini hesaplar.">
+<link rel="canonical" href="https://oguzhansalihoglu.com/hesaplar/gelir-dagilimi.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+/* Renkler: açık tema, ardından koyu tema */
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --ink: #16202a; --soft: #55626d; --line: #dfe4e8;
+  --accent: #0f5570; --band: #103f53; --band-ink: #ffffff; --band-soft: #c3dae4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #11171b; --ink: #e8ecee; --soft: #a3b0b8; --line: #2a343b;
+    --accent: #8ccbe3; --band: #0d2e3d; --band-ink: #f4f8fa; --band-soft: #a9c7d4;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11171b; --ink: #e8ecee; --soft: #a3b0b8; --line: #2a343b;
+  --accent: #8ccbe3; --band: #0d2e3d; --band-ink: #f4f8fa; --band-soft: #a9c7d4;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.55 var(--sans); }
+p, ul, dl, dd, h1, h2, h3 { margin: 0; padding: 0; }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.wrap { max-width: 62rem; margin-inline: auto; padding-inline: 1.25rem; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem; z-index: 9; }
+.draft { background: var(--bg); color: var(--soft); font-size: .875rem; text-align: center; padding: .35rem 1rem; }
+
+/* Menü: telefonda tek satır, yana kayar; dil bağlantısı hep görünür */
+.menu { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
+.menu .wrap { display: flex; align-items: center; gap: 1rem; }
+.sections { flex: 1; display: flex; gap: 1.35rem; overflow-x: auto; scrollbar-width: none; }
+.sections::-webkit-scrollbar { display: none; }
+.menu a { flex: none; padding-block: .8rem; line-height: 1.4; color: var(--ink); text-decoration: none; }
+.menu a:hover { color: var(--accent); }
+.menu a:focus-visible { outline-offset: -3px; }
+.menu .lang { color: var(--accent); font-weight: 600; padding-left: 1rem; border-left: 1px solid var(--line); padding-block: 0; }
+
+/* Üst bant */
+.intro { background: var(--band); color: var(--band-ink); }
+.intro .wrap { padding-block: 2.75rem 2.5rem; }
+h1 { font: 600 clamp(2.125rem, 8.5vw, 3.5rem)/1.08 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
+.role { margin-top: 1rem; font-size: 1.125rem; line-height: 1.45; color: var(--band-soft); }
+.bio { margin-top: 1.5rem; max-width: 38em; font-size: 1.125rem; line-height: 1.6; }
+.links { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-weight: 600; }
+.links a { color: var(--band-ink); text-decoration-color: var(--band-soft); }
+.photo { display: block; width: 9rem; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 1.5rem; }
+
+/* Bölümler */
+main > section:not(.intro) { padding-block: 2.5rem; }
+main > section:not(.intro) + section { border-top: 1px solid var(--line); }
+h2 { font: 600 1.625rem/1.2 var(--serif); margin-bottom: 1.25rem; }
+h3 { font: 600 1.0625rem/1.4 var(--sans); color: var(--accent); margin: 2rem 0 .9rem; }
+h3:first-child { margin-top: 0; }
+.plain { color: var(--soft); }
+.lead { margin-bottom: 1.5rem; }
+
+.entries { list-style: none; display: grid; gap: 1.15rem; }
+.entries li { display: grid; grid-template-columns: 4.75rem 1fr; gap: .75rem; }
+.when { color: var(--soft); font-size: .9375rem; line-height: 1.6rem; font-variant-numeric: tabular-nums; }
+.title { font-weight: 600; line-height: 1.6rem; }
+.title a { color: var(--ink); text-decoration-color: var(--line); }
+.title a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.meta { color: var(--soft); font-size: 1rem; line-height: 1.5; margin-top: .1rem; overflow-wrap: anywhere; }
+
+details { margin-top: 1.75rem; }
+summary { cursor: pointer; color: var(--accent); font-weight: 600; padding-block: .6rem; }
+details .entries { margin-top: .6rem; }
+
+.topics { display: grid; gap: 1.35rem; }
+dt { font-weight: 600; }
+.topics dd { color: var(--soft); max-width: 40em; }
+.contact { display: grid; gap: 1rem; }
+.contact dd { color: var(--soft); }
+
+footer { border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; padding-block: 1.5rem 2.5rem; }
+
+@media (min-width: 760px) {
+  .wrap { padding-inline: 2rem; }
+  .intro .wrap { padding-block: 4.5rem 4rem; }
+  .intro .wrap:has(.photo) { display: grid; grid-template-columns: 1fr 15rem; gap: 3.5rem; }
+  .intro .photo { width: 100%; order: 1; margin: 0; }
+  .bio { font-size: 1.1875rem; }
+  main > section:not(.intro) { padding-block: 3.25rem; }
+  main > section:not(.intro) > .wrap { display: grid; grid-template-columns: 13rem 1fr; gap: 2.5rem; }
+  .entries li { grid-template-columns: 5.5rem 1fr; gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .draft, .menu, .skip { display: none; } }
+
+/* Yazı sayfası */
+.page { padding-block: 2.5rem 3.5rem; }
+main > section.page:not(.intro) > .wrap { display: block; }
+.page h1 { font-size: clamp(1.875rem, 7vw, 2.75rem); line-height: 1.15; }
+.date { color: var(--soft); margin-top: .75rem; }
+.prose { max-width: 40rem; margin-top: 2rem; font-size: 1.125rem; line-height: 1.7; }
+.prose > * + * { margin-top: 1.15rem; }
+.prose h2 { margin: 2.25rem 0 .75rem; font-size: 1.5rem; }
+.prose h3 { font-size: 1.125rem; margin: 1.75rem 0 .5rem; }
+.prose ul, .prose ol { padding-left: 1.4rem; }
+.prose img { max-width: 100%; height: auto; }
+.prose blockquote { margin-inline: 0; padding-left: 1.25rem; border-left: 1px solid var(--soft); color: var(--soft); }
+.prose pre { overflow-x: auto; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 1rem; font-variant-numeric: tabular-nums; }
+th, td { padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--line); text-align: left; }
+.num th, .num td { text-align: right; } .num th:first-child, .num td:first-child { text-align: left; }
+.num td, .num th { white-space: nowrap; }
+.more { margin-top: 1.5rem; font-weight: 600; }
+.menu a[aria-current] { color: var(--accent); font-weight: 600; }
+
+/* Hesaplama sayfası */
+.calc { display: grid; gap: 2rem; margin-top: 2rem; }
+.fields { display: grid; gap: 1.15rem; align-content: start; }
+.fields label { display: grid; gap: .35rem; font-weight: 600; }
+.fields input, .fields select { font: 400 1.125rem var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: .65rem .8rem; width: 100%; min-height: 2.9rem; }
+.fields input:focus-visible, .fields select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.fields input[aria-invalid="true"] { border-color: #c43d3d; outline-color: #c43d3d; }
+.result { background: var(--band); color: var(--band-ink); padding: 1.5rem; align-self: start; }
+.result dt { color: var(--band-soft); font-weight: 400; }
+.result dd { font-weight: 600; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.result dl { display: grid; gap: 1rem; }
+.result .main dd { font: 600 clamp(1.75rem, 8vw, 2.5rem)/1.2 var(--serif); }
+@media (min-width: 760px) { .calc { grid-template-columns: 1fr 1fr; gap: 3rem; } .result { padding: 2rem; } }
+.hint { font-weight: 400; font-size: .9375rem; line-height: 1.45; color: var(--soft); }
+.fields details { margin-top: 0; }
+.fields details > label { margin-top: .9rem; }
+#sonuc h2 { margin: 2.75rem 0 .5rem; }
+
+/* Doğal gaz hesabı: aşan ay turuncu, aşmayan yeşil */
+:root { --over: #c94f28; --under: #1f8060; }
+.error { font-weight: 600; margin-top: 1.5rem; }
+.months { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+.month { border-top: 4px solid var(--under); padding-top: .9rem; }
+.month.over { border-color: var(--over); }
+.month h3 { color: var(--ink); font: 600 1.375rem/1.2 var(--serif); margin: 0; }
+.month dl { margin-top: .75rem; }
+.month dl div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .45rem; border-bottom: 1px solid var(--line); }
+.month dt { font-weight: 400; color: var(--soft); }
+.month dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.month .verdict { margin-top: .75rem; font-weight: 600; }
+.month .verdict::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .5em; background: var(--under); }
+.month.over .verdict::before { background: var(--over); }
+.chart { margin-top: 1.25rem; }
+.chart svg { display: block; width: 100%; touch-action: pan-y; }
+.chart text { font: 400 14px var(--sans); fill: var(--soft); }
+.chart .strong { font-weight: 600; fill: var(--ink); }
+.chart .on { fill: #fff; }
+.notes { margin-top: 2.5rem; max-width: 42rem; display: grid; gap: .9rem; color: var(--soft); }
+@media (min-width: 620px) { .months { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2.5rem; } }
+
+/* Yazı içi çizimler */
+:root { --bar: #2a6f8e; }
+figure { margin: 0; }
+.prose > figure.chart { margin-block: 1.75rem; max-width: 30rem; }
+figure .strong { font-weight: 600; line-height: 1.4; margin-bottom: .75rem; }
+figcaption { color: var(--soft); font-size: .9375rem; line-height: 1.45; margin-top: .6rem; }
+
+[hidden] { display: none !important; }
+
+/* Veriler: son beş yılın aralığı (bant), geçen yıl ve bu yıl */
+:root { --aralik: #e1e6ea; --gecen: #0f5570; --buyil: #b87400; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --aralik: #2c373f; --gecen: #8ccbe3; --buyil: #f2c14e; } }
+:root[data-theme="dark"] { --aralik: #2c373f; --gecen: #8ccbe3; --buyil: #f2c14e; }
+.fields.yan { margin-top: 2rem; }
+@media (min-width: 620px) { .fields.yan { grid-template-columns: 2fr 2fr 1fr; gap: 1.25rem; } }
+.lead { margin-top: 2rem; font: 600 clamp(1.25rem, 4.5vw, 1.5rem)/1.35 var(--serif); max-width: 44rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: 1.5rem; color: var(--soft); font-size: .9375rem; }
+.legend span::before { content: ""; display: inline-block; width: 1.4em; height: .7em; margin-right: .45em; vertical-align: -.05em; }
+.legend .bant::before { background: var(--aralik); }
+.legend .gecen::before { height: 3px; vertical-align: .2em; background: var(--gecen); }
+.legend .buyil::before { height: 3px; vertical-align: .2em; background: var(--buyil); }
+.readout { min-height: 1.6em; margin-top: .5rem; font-variant-numeric: tabular-nums; }
+
+/* Yan yana iki alan (tüketim m³/kWh, katsayılar) */
+.fields .ikili { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .75rem; }
+.fields .ikili .hint { grid-column: 1 / -1; }
+.fields .ikili label { align-content: space-between; }
+
+/* Gelir dağılımı: beş gelir grubu, düşükten yükseğe */
+:root { --d1: #86b6cc; --d2: #5a98b6; --d3: #377a9b; --d4: #1c5d7c; --d5: #0a3d54; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --d1: #34657c; --d2: #47829d; --d3: #64a2bf; --d4: #8fc5dd; --d5: #c9e8f5; } }
+:root[data-theme="dark"] { --d1: #34657c; --d2: #47829d; --d3: #64a2bf; --d4: #8fc5dd; --d5: #c9e8f5; }
+.legend :is(.sen, .d1, .d2, .d3, .d4, .d5)::before { width: .75em; height: .75em; border-radius: 50%; }
+.legend .sen::before { background: var(--buyil); }
+.legend .d1::before { background: var(--d1); }
+.legend .d2::before { background: var(--d2); }
+.legend .d3::before { background: var(--d3); }
+.legend .d4::before { background: var(--d4); }
+.legend .d5::before { background: var(--d5); }
+</style>
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<nav class="menu" aria-label="Ana menü"><div class="wrap"><div class="sections"><a href="../index.html">Ana sayfa</a><a href="../yazilar.html">Yazılar</a><a href="../hesaplar.html" aria-current=page>Hesaplar</a><a href="../veriler.html">Veriler</a></div></div></nav>
+<main id="icerik">
+<section class="page"><div class="wrap"><h1>Türkiye gelir dağılımında neredesin?</h1><p class="date">Hane geliri ve kişi sayısından, hanenin 2026 gelir dağılımındaki tahmini yerini hesaplar.</p><div class="calc">
+  <form class="fields" onsubmit="return false">
+    <label>Hanenin bu yılki net geliri (TL) <input id="gelir" inputmode="decimal" autocomplete="off" value="1.000.000"><span class="hint"><span id="aylik"></span>Evdeki herkesin 2026 boyunca aldığı maaş, prim, emekli aylığı, kira, faiz, ticari kazanç ve yardımlarının toplamı.</span></label>
+    <label>Oturduğun evin yıllık kira değeri (TL) <input id="kira" inputmode="decimal" autocomplete="off" value="0"><span class="hint">Kiracıysan 0 yaz. Ev senin ya da ücretsiz oturuyorsan, kiraya verilse bir yılda getireceği tutar. TÜİK bunu gelir sayar. Konut kredin varsa yıllık faizini düş.</span></label>
+    <div class="ikili">
+      <label>Hanedeki kişi <input id="kisi" inputmode="numeric" autocomplete="off" value="2"></label>
+      <label>14 yaş altı çocuk <input id="cocuk" inputmode="numeric" autocomplete="off" value="0"></label>
+      <span class="hint">Kişi sayısına kendini ve çocukları da kat.</span>
+    </div>
+  </form>
+  <div class="result" aria-live="polite">
+    <dl>
+      <div class="main"><dt>En yüksek gelirli</dt><dd id="dilim">–</dd></div>
+      <div><dt>Türkiye’de sıran</dt><dd id="sira">–</dd></div>
+      <div><dt>Gelir grubun</dt><dd id="grup">–</dd></div>
+      <div><dt>Eşdeğer kişi başına yıllık gelir</dt><dd id="esdeger">–</dd></div>
+      <div><dt>Eşdeğer kişi sayısı</dt><dd id="esKisi">–</dd></div>
+    </dl>
+  </div>
+</div>
+<p class="error" id="hata" role="alert" hidden></p>
+<div id="sonuc">
+  <p class="lead" id="ozetCumle"></p>
+  <figure class="chart" id="sekil">
+    <div class="legend"><span class="sen">Sen</span><span class="d1">En düşük %20</span><span class="d2">2. %20</span><span class="d3">3. %20</span><span class="d4">4. %20</span><span class="d5">En yüksek %20</span></div>
+    <div id="grafik"></div>
+    <p class="readout" id="okuma" aria-live="polite"></p>
+    <figcaption>Her nokta nüfusun %1’i. Yükseklik, eşdeğer kişi başına yıllık gelir (bin TL). 2026 tahmini.</figcaption>
+  </figure>
+  <details style="margin-top:1.5rem">
+    <summary>Tablo olarak gör</summary>
+    <div class="table"><table class="num" id="tablo"></table></div>
+  </details>
+</div>
+<div class="notes">
+  <p>2026 değerleri tahmindir, TÜİK verisi değildir. TÜİK’in 2025 dağılımındaki bütün gelirler aynı oranda (%30) artırıldı. Gelirler daha çok arttıysa yerin burada olduğundan yukarıda görünür. 2026’nın gerçek verisi Aralık 2027’de yayımlanacak.</p>
+  <p>Kişiler, hanelerinin eşdeğer gelirine göre sıralanır; aynı evdeki herkes aynı yerdedir. Hane geliri ile kira değeri toplanır, eşdeğer kişi sayısına bölünür: ilk kişi 1, 14 yaş ve üstü diğer kişiler 0,5, 14 yaş altı 0,3.</p>
+  <p>Dağılım, TÜİK’in %5’lik gruplarına uydurulan bir modeldir (GB2). Çok yüksek gelirlerde belirsizlik büyür.</p>
+  <p>Yazdıkların cihazından çıkmaz.</p>
+  <p>Kaynak: TÜİK, Gelir Dağılımı İstatistikleri 2026 (2025 gelirleri). Nüfus: TÜİK ADNKS, 31 Aralık 2025.</p>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">Oğuzhan Salihoğlu</div></footer>
+<script>
+// Bütün hesap sayfalarının ortak yardımcıları
+
+// "1.250.000,50" veya "2.89" gibi Türkçe/İngilizce yazımları sayıya çevirir
+function sayi(id) {
+  const kutu = document.getElementById(id);
+  let m = kutu.value.replace(/[\s₺%]/g, "");
+  if (m.includes(",")) m = m.replace(/\./g, "").replace(",", ".");
+  else if (!/^-?\d+\.\d{1,2}$/.test(m)) m = m.replace(/\./g, "");
+  const s = m === "" ? NaN : Number(m);
+  kutu.setAttribute("aria-invalid", Number.isFinite(s) ? "false" : "true");
+  return s;
+}
+const bicim = (s, basamak = 2) => s.toLocaleString("tr-TR", { minimumFractionDigits: basamak, maximumFractionDigits: basamak });
+const lira = (s) => bicim(s) + " TL";
+function yaz(id, metin) { document.getElementById(id).textContent = metin; }
+
+// Alanlardan biri değişince hesabı yeniler, sayfa açılınca da bir kez çalıştırır
+function hesapla(islev) {
+  document.querySelectorAll(".fields input, .fields select").forEach((k) => k.addEventListener("input", islev));
+  islev();
+}
+</script>
+<script>
+// "Gelir dağılımı hesaplayıcı 2026 tahmini v2.xlsx" ile aynı değerler ve formüller
+const A = 2.091885, P = 1.762739, Q = 1.14237, OLCEK_2025 = 273763.5;
+const MEDYAN_2025 = 356806.15, ORTALAMA_2025 = 487652.5, NUFUS = 86092168;
+const ARTIS = 0.3; // 2025’ten 2026’ya gelir artışı varsayımı; değişirse nottaki %30 da değişmeli
+const GRUP = ["En düşük %20", "2. %20", "3. %20", "4. %20", "En yüksek %20"];
+const kutu = (id) => document.getElementById(id);
+const kisalt = (s) => s.toLocaleString("tr-TR", { maximumFractionDigits: 2 });
+
+// Excel'deki BETA.DIST(z; p; q; TRUE): log-gama (Lanczos) ve sürekli kesir
+function logGama(x) {
+  const k = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  const t = x + 5.5 - (x + 0.5) * Math.log(x + 5.5);
+  return -t + Math.log((2.5066282746310005 * k.reduce((a, c, i) => a + c / (x + 1 + i), 1.000000000190015)) / x);
+}
+function kesir(x, a, b) {
+  let c = 1, d = 1 / (1 - ((a + b) * x) / (a + 1)), h = d;
+  for (let m = 1; m < 500; m++) {
+    let t = (m * (b - m) * x) / ((a + 2 * m - 1) * (a + 2 * m));
+    d = 1 / (1 + t * d); c = 1 + t / c; h *= d * c;
+    t = (-(a + m) * (a + b + m) * x) / ((a + 2 * m) * (a + 2 * m + 1));
+    d = 1 / (1 + t * d); c = 1 + t / c; h *= d * c;
+    if (Math.abs(d * c - 1) < 1e-14) break;
+  }
+  return h;
+}
+const LOG_B = logGama(P + Q) - logGama(P) - logGama(Q);
+// Geliri x'in üstünde olan nüfus payı; oran = x / ölçek
+function ustPay(oran) {
+  if (oran <= 0) return 1;
+  const t = Math.pow(oran, A);
+  if (!Number.isFinite(t)) return 0;
+  const z = t / (1 + t), y = 1 / (1 + t), carpan = Math.exp(LOG_B + P * Math.log(z) + Q * Math.log(y));
+  return z < (P + 1) / (P + Q + 2) ? 1 - (carpan * kesir(z, P, Q)) / P : (carpan * kesir(y, Q, P)) / Q;
+}
+// Altında nüfusun f kadarı bulunan gelir (ölçeğin katı olarak)
+function yuzdelik(f) {
+  let a = 0, b = 1000;
+  for (let i = 0; i < 60; i++) { const o = (a + b) / 2; if (1 - ustPay(o) < f) a = o; else b = o; }
+  return (a + b) / 2;
+}
+const NOKTALAR = Array.from({ length: 100 }, (_, i) => yuzdelik((i + 0.5) / 100));
+const SINIRLAR = [0.2, 0.4, 0.6, 0.8].map(yuzdelik);
+
+// Ünlü uyumu: %10,7’lik, %3’lük, %6’lık, %9’luk
+function ekli(metin) {
+  const s = metin.slice(-1) === "0"
+    ? ["luk", "lik", "luk", "lık", "lik", "lık", "lik", "lik", "lık", "lük"][Number(metin) / 10 - 1]
+    : ["lik", "lik", "lük", "lük", "lik", "lık", "lik", "lik", "luk"][Number(metin.slice(-1)) - 1];
+  return "%" + metin + "’" + s;
+}
+
+// Boş bırakılabilen alan: Excel'deki gibi 0 sayılır
+function istege(id) {
+  if (kutu(id).value.trim()) return sayi(id);
+  kutu(id).setAttribute("aria-invalid", "false");
+  return 0;
+}
+function hesap() {
+  const gelir = sayi("gelir"), kira = istege("kira"), kisi = sayi("kisi"), cocuk = istege("cocuk");
+  const uygun = { gelir: gelir >= 0, kira: kira >= 0, kisi: Number.isInteger(kisi) && kisi >= 1 && kisi <= 50, cocuk: Number.isInteger(cocuk) && cocuk >= 0 };
+  for (const id in uygun) if (!uygun[id]) kutu(id).setAttribute("aria-invalid", "true");
+  if (!uygun.gelir) return { hata: "Hane gelirini sayı olarak gir." };
+  if (!uygun.kira) return { hata: "Kira değerini sayı olarak gir. Kiracıysan 0 yaz." };
+  if (!uygun.kisi) return { hata: "Kişi sayısı 1 ile 50 arasında bir tam sayı olmalı." };
+  if (!uygun.cocuk) return { hata: "Çocuk sayısını tam sayı olarak gir." };
+  if (cocuk > kisi - 1) { kutu("cocuk").setAttribute("aria-invalid", "true"); return { hata: "Hanede en az bir kişi 14 yaş veya üstü olmalı." }; }
+
+  const esKisi = 1 + 0.5 * (kisi - cocuk - 1) + 0.3 * cocuk, x = (gelir + kira) / esKisi;
+  const olcek = OLCEK_2025 * (1 + ARTIS), ust = ustPay(x / olcek), alt = 1 - ust;
+  const ham = Math.max(1, ust * NUFUS), kat = Math.pow(10, Math.floor(Math.log10(ham)) - 2);
+  return {
+    gelir, esKisi, x, olcek, ust, alt,
+    sira: Math.min(NUFUS, Math.round(ham / kat) * kat), // 3 anlamlı basamak
+    yuzde: kisalt(Math.max(0.01, Number((100 * ust).toFixed(ust < 0.01 ? 2 : 1)))),
+    grup: Math.min(4, Math.floor(alt * 5 + 1e-12)),
+    nokta: Math.min(99, Math.floor(alt * 100)), // 100 noktadan hangisi
+  };
+}
+
+const ARALIK = 1e5, TAVAN = 2e6, SATIR = TAVAN / ARALIK; // Son satır 2 milyon TL ve üstü
+const bin = (s) => bicim(s / 1000, 0);
+function ciz(h) {
+  const kap = kutu("grafik"), G = Math.min(kap.clientWidth, 620), sol = 46, sag = 40, ust = 8, alt = 10;
+  const satirlar = Array.from({ length: SATIR + 1 }, () => []);
+  const yer = (x) => Math.min(SATIR, Math.floor(x / ARALIK));
+  // Kullanıcı kendi yüzdesinin noktasıdır; o nokta kullanıcının gerçek gelirine konur
+  NOKTALAR.forEach((n, i) => satirlar[yer(i === h.nokta ? h.x : n * h.olcek)].push(i));
+  const enCok = Math.max(...satirlar.map((s) => s.length)), adim = Math.min(24, (G - sol - sag) / enCok);
+  const boy = Math.max(14, Math.min(20, adim)), H = ust + alt + (SATIR + 1) * boy, y = (r) => H - alt - r * boy;
+  let s = "", senin = "";
+  for (let r = 0; r <= SATIR; r += 2) {
+    s += `<line x1="${sol}" x2="${G}" y1="${y(r)}" y2="${y(r)}" stroke="var(--line)"/>`;
+    s += `<text x="${sol - 8}" y="${y(r) + 5}" text-anchor="end">${bin(r * ARALIK)}${r === SATIR ? "+" : ""}</text>`;
+  }
+  s += `<rect id="secili" x="${sol}" width="${G - sol}" height="${boy}" fill="var(--aralik)" visibility="hidden"/>`;
+  const yaricap = Math.min(adim, boy) / 2 - 1, merkez = (k) => sol + 4 + adim * (k + 0.5);
+  satirlar.forEach((liste, r) => {
+    const cy = y(r) - boy / 2;
+    liste.forEach((i, k) => {
+      if (i === h.nokta) senin = `<circle cx="${merkez(k)}" cy="${cy}" r="${yaricap + 3}" fill="var(--buyil)" stroke="var(--bg)" stroke-width="2"/>`;
+      else s += `<circle cx="${merkez(k)}" cy="${cy}" r="${yaricap}" fill="var(--d${Math.floor(i / 20) + 1})"/>`;
+    });
+    const ad = [];
+    if (r === yer(h.x)) ad.push("Sen");
+    if (r === yer(MEDYAN_2025 * (1 + ARTIS))) ad.push("medyan");
+    if (r === yer(ORTALAMA_2025 * (1 + ARTIS))) ad.push("ortalama");
+    if (ad.length) s += `<text x="${merkez(liste.length) - adim / 2 + 7}" y="${cy + 5}" class="${ad[0] === "Sen" ? "strong" : ""}">${ad.join(" · ")}</text>`;
+  });
+  kap.innerHTML = `<svg viewBox="0 0 ${G} ${H}" style="width:${G}px" height="${H}" role="img" aria-label="${kutu("ozetCumle").textContent}">${s}${senin}</svg>`;
+
+  const svg = kap.firstChild, secili = svg.querySelector("#secili");
+  const goster = (o) => {
+    const r = Math.max(0, Math.min(SATIR, Math.floor((H - alt - (o.clientY - svg.getBoundingClientRect().top)) / boy)));
+    const pay = ustPay((r * ARALIK) / h.olcek) - (r === SATIR ? 0 : ustPay(((r + 1) * ARALIK) / h.olcek));
+    secili.setAttribute("y", y(r + 1));
+    secili.setAttribute("visibility", "visible");
+    yaz("okuma", `${r === SATIR ? bin(TAVAN) + " bin TL ve üstü" : `${bin(r * ARALIK)}–${bin((r + 1) * ARALIK)} bin TL`}: nüfusun %${bicim(pay * 100, 1)} kadarı, ${bicim((pay * NUFUS) / 1e6, 1)} milyon kişi`);
+  };
+  svg.addEventListener("pointermove", goster);
+  svg.addEventListener("pointerdown", goster);
+  yaz("okuma", "Bir gelir aralığındaki kişi sayısını görmek için grafiğe dokun.");
+}
+
+function tablo(h) {
+  const s = SINIRLAR.map((n) => bin(Math.round((n * h.olcek) / 1000) * 1000));
+  const araliklar = [`${s[0]} altı`, `${s[0]}–${s[1]}`, `${s[1]}–${s[2]}`, `${s[2]}–${s[3]}`, `${s[3]} üstü`];
+  const satir = (a, b, e = "td") => `<tr><${e}>${a}</${e}><${e}>${b}</${e}></tr>`;
+  kutu("tablo").innerHTML = satir("Nüfus grubu", "Yıllık gelir, bin TL", "th") + GRUP.map((g, i) => satir(g, araliklar[i])).join("") +
+    satir("Medyan", bin(MEDYAN_2025 * (1 + ARTIS))) + satir("Ortalama", bin(ORTALAMA_2025 * (1 + ARTIS))) + satir("<strong>Sen</strong>", `<strong>${bin(h.x)}</strong>`);
+}
+
+let son = null;
+hesapla(() => {
+  const h = hesap();
+  kutu("hata").hidden = !h.hata;
+  yaz("hata", h.hata || "");
+  kutu("sonuc").hidden = !!h.hata;
+  son = h.hata ? null : h;
+  if (h.hata) { ["dilim", "sira", "grup", "esdeger", "esKisi"].forEach((id) => yaz(id, "–")); yaz("aylik", ""); return; }
+  yaz("aylik", `Ayda ortalama ${bicim(h.gelir / 12, 0)} TL. `);
+  yaz("dilim", ekli(h.yuzde) + " dilim");
+  yaz("sira", `yaklaşık ${bicim(h.sira, 0)}.`);
+  yaz("grup", GRUP[h.grup]);
+  yaz("esdeger", bicim(h.x, 0) + " TL");
+  yaz("esKisi", kisalt(h.esKisi));
+  yaz("ozetCumle", "Türkiye 100 kişi olsaydı, " + (h.nokta === 99 ? "en yüksek gelirli kişi sen olurdun." : h.nokta === 0 ? "en düşük gelirli kişi sen olurdun." : `senden düşük gelirli ${h.nokta}, senden yüksek gelirli ${99 - h.nokta} kişi olurdu.`));
+  ciz(h);
+  tablo(h);
+});
+addEventListener("resize", () => son && ciz(son));
+</script>
+<script data-goatcounter="https://oguzhan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
