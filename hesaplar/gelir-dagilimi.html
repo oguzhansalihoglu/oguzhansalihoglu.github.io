@@ -208,6 +208,7 @@ figcaption { color: var(--soft); font-size: .9375rem; line-height: 1.45; margin-
 .legend .d3::before { background: var(--d3); }
 .legend .d4::before { background: var(--d4); }
 .legend .d5::before { background: var(--d5); }
+.chart .imza { font-size: 13px; opacity: .2; }
 </style>
 </head>
 <body>
@@ -254,6 +255,7 @@ figcaption { color: var(--soft); font-size: .9375rem; line-height: 1.45; margin-
   <p>Dağılım, TÜİK’in %5’lik gruplarına uydurulan bir modeldir (GB2). Çok yüksek gelirlerde belirsizlik büyür.</p>
   <p>Yazdıkların cihazından çıkmaz.</p>
   <p>Kaynak: TÜİK, Gelir Dağılımı İstatistikleri 2026 (2025 gelirleri). Nüfus: TÜİK ADNKS, 31 Aralık 2025.</p>
+  <p>Veriler TÜİK’ten alınmıştır. Hesap, grafik ve metin: Oğuzhan Salihoğlu. Kaynak olarak oguzhansalihoglu.com gösterilerek kullanılabilir.</p>
 </div>
 </div></section>
 </main>
@@ -280,6 +282,9 @@ function hesapla(islev) {
   document.querySelectorAll(".fields input, .fields select").forEach((k) => k.addEventListener("input", islev));
   islev();
 }
+// Grafiklerin içindeki imza: yatay eksenin hemen üstünde, sağa dayalı. Orada yer yoksa sayfalar eksenin altına koyar.
+const IMZA_EN = 134;
+const imza = (sag, y, sinif = "") => `<text x="${sag}" y="${y}" text-anchor="end" class="imza ${sinif}">oguzhansalihoglu.com</text>`;
 </script>
 <script>
 // "Gelir dağılımı hesaplayıcı 2026 tahmini v2.xlsx" ile aynı değerler ve formüller
@@ -369,7 +374,7 @@ function yogunluk(oran) {
   return (A / oran) * Math.exp(LOG_B + P * Math.log(t / (1 + t)) - Q * Math.log(1 + t));
 }
 function ciz(h) {
-  const kap = kutu("grafik"), G = Math.min(kap.clientWidth, 760), H = 330, ust = 72, taban = H - 28, kenar = 10;
+  const kap = kutu("grafik"), G = Math.min(kap.clientWidth, 760), ust = 72, taban = 302, kenar = 10;
   const px = (x) => kenar + (Math.min(x, TAVAN) / TAVAN) * (G - 2 * kenar);
   const gelir = (p) => (Math.max(0, Math.min(1, (p - kenar) / (G - 2 * kenar)))) * TAVAN;
   const d = (x) => yogunluk(x / h.olcek);
@@ -395,6 +400,9 @@ function ciz(h) {
   s += `<line x1="${sx}" x2="${sx}" y1="46" y2="${taban}" stroke="var(--sen)" stroke-width="2"/>`;
   s += `<text x="${sx + (sola ? -8 : 8)}" y="57" text-anchor="${sola ? "end" : "start"}" class="strong senYazi">Sen: ${bicim(h.x, 0)} TL${h.x > TAVAN ? " →" : ""}</text>`;
   s += `<circle cx="${sx}" cy="${y(Math.min(h.x, TAVAN))}" r="9" fill="var(--sen)" stroke="var(--bg)" stroke-width="2.5"/>`;
+  // İmza eğrinin kuyruğunun hemen üstünde; "Sen" çizgisi oradan geçiyorsa eksenin altında
+  const imzaSol = G - kenar - IMZA_EN, yer = sx < imzaSol - 14, H = yer ? 330 : 352;
+  s += imza(G - kenar, yer ? Math.min(taban - 9, y(gelir(imzaSol)) - 9) : H - 5);
   kap.innerHTML = `<svg viewBox="0 0 ${G} ${H}" style="width:${G}px" height="${H}" role="img" aria-label="${kutu("ozetCumle").textContent}">${s}</svg>`;
 
   const svg = kap.firstChild, imlec = svg.querySelector("#imlec");

@@ -208,6 +208,7 @@ figcaption { color: var(--soft); font-size: .9375rem; line-height: 1.45; margin-
 .legend .d3::before { background: var(--d3); }
 .legend .d4::before { background: var(--d4); }
 .legend .d5::before { background: var(--d5); }
+.chart .imza { font-size: 13px; opacity: .2; }
 </style>
 </head>
 <body>
@@ -261,6 +262,9 @@ function hesapla(islev) {
   document.querySelectorAll(".fields input, .fields select").forEach((k) => k.addEventListener("input", islev));
   islev();
 }
+// Grafiklerin içindeki imza: yatay eksenin hemen üstünde, sağa dayalı. Orada yer yoksa sayfalar eksenin altına koyar.
+const IMZA_EN = 134;
+const imza = (sag, y, sinif = "") => `<text x="${sag}" y="${y}" text-anchor="end" class="imza ${sinif}">oguzhansalihoglu.com</text>`;
 </script>
 <script>
 hesapla(() => {
